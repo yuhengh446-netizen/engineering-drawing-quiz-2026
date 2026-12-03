@@ -28,24 +28,29 @@ python app.py
 
 `app.py` 启动时只会补建业务字段，`users`、`chapters`、`questions`、`answers` 等基础表必须由 `migrate_to_postgres.py` 建立。**跳过这一步直接启动会报错**，因为应用在导入阶段就会读取并改写这些表。
 
-该脚本会创建数据库、应用角色和全部表，并从 `database.seed.sqlite3` 与 `template/` 导入题库。前置条件是本机已安装 PostgreSQL 并有一个可建库的管理员账号（本例在 PostgreSQL 19 上验证通过）。
+前置条件是本机已安装 PostgreSQL 并有一个可建库的管理员账号（本例在 PostgreSQL 19 上验证通过）。在 `.env` 中提供管理员连接和要给应用账号设置的密码：
 
-```bash
-python migrate_to_postgres.py \
-  --admin-url "postgresql://postgres:管理员密码@127.0.0.1:5432/postgres" \
-  --app-password "为应用角色设置的密码"
+```ini
+POSTGRES_ADMIN_URL=postgresql://postgres:管理员密码@127.0.0.1:5432/postgres
+POSTGRES_APP_PASSWORD=为应用角色设置的密码
 ```
 
-可选参数：`--database`（默认 `mechanical_drawing_quiz`）、`--app-user`（默认 `mechanical_quiz_app`）、`--recreate`（删库重建）。脚本结束会打印导入结果，正常应为 **10 个章节、120 道题、43 张题图**。
+也可以用命令行参数代替：`--admin-url`、`--app-password`，另有 `--database`（默认 `mechanical_drawing_quiz`）、`--app-user`（默认 `mechanical_quiz_app`）、`--recreate`（删库重建）。
 
-随后把 `.env` 的 `DATABASE_URL` 指向刚建好的库，再启动应用：
+```bash
+python migrate_to_postgres.py
+```
+
+脚本会创建数据库、应用角色和全部表，并用 `database.seed.sqlite3` 与 `template/` 中的资源导入题库；若本机存在 `database.db`，则优先迁移该文件。仓库附带的 `database.seed.sqlite3` 只含基础题目。正常结束时打印结果应为 **10 个章节、120 道题、43 张题图**。
+
+随后把 `.env` 的 `DATABASE_URL` 指向刚建好的库：
 
 ```ini
 DATABASE_URL=postgresql://mechanical_quiz_app:为应用角色设置的密码@127.0.0.1:5432/mechanical_drawing_quiz
 SECRET_KEY=随机 64 位十六进制
 ```
 
-`/api/register` 只允许注册 `student` 与 `teacher` 两种角色。管理员账号需在数据库中直接把 `users.role` 改为 `admin`。
+首次初始化如需管理员账号，设置 `APP_ADMIN_PASSWORD`，用户名固定为 `admin`；`/api/register` 只允许注册 `student` 与 `teacher` 两种角色。真实账户、学生作答和本机配置不纳入版本控制，只有明确要清空既有数据库时才使用 `--recreate`。
 
 ## 平台限制
 
@@ -100,15 +105,5 @@ SECRET_KEY=随机 64 位十六进制
 ```
 
 其他机器可通过构建脚本的 `-Compiler` 和 `-OpenCV` 参数指定 MinGW 和 OpenCV 4.9 安装目录。也可通过环境变量 `DRAWING_ENGINE_EXE`、`DRAWING_RUNTIME_PATH`、`DRAWING_TEMPLATE_ROOT`、`DRAWING_JOB_ROOT`、`DRAWING_TIMEOUT_SECONDS` 调整路径和超时；临时目录必须为较短的英文路径。管理员在“题库管理”页可以查看程序的实际启动检查结果。
-
-## 初始化数据库
-
-在 `.env` 中设置 `POSTGRES_ADMIN_URL` 和 `POSTGRES_APP_PASSWORD`，后者应与 `DATABASE_URL` 中的应用账号密码一致。首次初始化如需管理员账号，设置 `APP_ADMIN_PASSWORD`，用户名为 `admin`。
-
-```powershell
-python migrate_to_postgres.py
-```
-
-仓库附带的 `database.seed.sqlite3` 只含基础题目。迁移工具用它和 `template` 中的资源初始化 PostgreSQL。如果本机有 `database.db`，则优先迁移该文件。真实账户、学生作答和本机配置不纳入版本控制。只有明确要清空现有数据库时才使用 `--recreate`。
 
 界面文字在 `readability.css` 中统一放大。学生菜单提供作业、章节练习、答疑和错题集等入口，不再展示学习诊断页面。
