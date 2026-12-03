@@ -13,14 +13,45 @@
 
 ## 启动
 
-首次克隆后，先复制 `.env.example` 为 `.env`，填写本机 PostgreSQL 连接和随机 `SECRET_KEY`，再按下方说明初始化题库。已有数据库可直接用原配置启动。
+首次克隆后，先复制 `.env.example` 为 `.env`，填写本机 PostgreSQL 连接和随机 `SECRET_KEY`，再按下文初始化题库。已有数据库可直接用原配置启动。
 
-```powershell
+```bash
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
 python app.py
 ```
 
 浏览器访问 `http://127.0.0.1:5000`。
+
+## 初始化题库（首次部署）
+
+`app.py` 启动时只会补建业务字段，`users`、`chapters`、`questions`、`answers` 等基础表必须由 `migrate_to_postgres.py` 建立。**跳过这一步直接启动会报错**，因为应用在导入阶段就会读取并改写这些表。
+
+该脚本会创建数据库、应用角色和全部表，并从 `database.seed.sqlite3` 与 `template/` 导入题库。前置条件是本机已安装 PostgreSQL 并有一个可建库的管理员账号（本例在 PostgreSQL 19 上验证通过）。
+
+```bash
+python migrate_to_postgres.py \
+  --admin-url "postgresql://postgres:管理员密码@127.0.0.1:5432/postgres" \
+  --app-password "为应用角色设置的密码"
+```
+
+可选参数：`--database`（默认 `mechanical_drawing_quiz`）、`--app-user`（默认 `mechanical_quiz_app`）、`--recreate`（删库重建）。脚本结束会打印导入结果，正常应为 **10 个章节、120 道题、43 张题图**。
+
+随后把 `.env` 的 `DATABASE_URL` 指向刚建好的库，再启动应用：
+
+```ini
+DATABASE_URL=postgresql://mechanical_quiz_app:为应用角色设置的密码@127.0.0.1:5432/mechanical_drawing_quiz
+SECRET_KEY=随机 64 位十六进制
+```
+
+`/api/register` 只允许注册 `student` 与 `teacher` 两种角色。管理员账号需在数据库中直接把 `users.role` 改为 `admin`。
+
+## 平台限制
+
+绘图题自动批改依赖 `drawing_engine/bin/Review_System.exe`，目前只有 Windows x86-64 版本，**macOS 与 Linux 无法运行绘图判分**（仓库中那 79 MB 的 `libopencv_world490.dll` 即为此模块依赖）。闯关、章节测验、作业、题库维护、空间思维测评等其余模块跨平台可用。
+
+`学生作业/` 存放绘图题示例与批改留档，已在 `.gitignore` 中排除，克隆后为空属正常。
 
 ## 教学模块
 
