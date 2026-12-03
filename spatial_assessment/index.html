@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>成绩看板 · 空间能力测评</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --line:#e2e6ec; --line2:#eef1f5;
+    --ink:#16181d; --ink2:#5b6472; --ink3:#8b95a3;
+    --blue:#2f6fed; --blue-bg:#eef4ff;
+    --red:#c62828; --green:#16794a; --amber:#b45309;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);
+    font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  button{font:inherit;cursor:pointer}
+  input{font:inherit}
+  .wrap{max-width:1500px;margin:0 auto;padding:22px 20px 60px}
+  .hide{display:none !important}
+
+  /* ---------- 顶栏 ---------- */
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;
+    margin-bottom:18px;flex-wrap:wrap}
+  h1{font-size:20px;margin:0;font-weight:600;letter-spacing:.2px}
+  h1 small{display:block;font-size:12px;color:var(--ink3);font-weight:400;margin-top:3px;letter-spacing:0}
+  .who{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink2)}
+  .who .pill{background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:5px 12px;font-variant-numeric:tabular-nums}
+  .btn{background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:7px 14px;color:var(--ink);transition:.12s}
+  .btn:hover{border-color:#c9d2de;background:#fbfcfe}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.primary:hover{filter:brightness(1.06)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+
+  /* ---------- 登录 / 未授权 ---------- */
+  .gate{max-width:430px;margin:60px auto;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:28px 26px}
+  .back-link{text-decoration:none;margin-left:auto}
+  .gate h2{font-size:17px;margin:0 0 6px}
+  .gate p.lead{color:var(--ink2);font-size:13px;margin:0 0 20px}
+  .field{margin-bottom:13px}
+  .field label{display:block;font-size:12.5px;color:var(--ink2);margin-bottom:5px}
+  .field input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;
+    background:#fcfdfe;outline:none}
+  .field input:focus{border-color:var(--blue);background:#fff}
+  .row2{display:flex;gap:9px}
+  .row2 input{flex:1;min-width:0}
+  /* ⚠ 下面 .gate .btn 的 width:100% 是给「登录」那种整行大按钮的，但它同样会命中
+     验证码行里的小按钮 —— 按钮按容器全宽去算 flex 基准，会把输入框挤成一条缝。
+     这里用更高特异性把它还原成自适应宽度。 */
+  .gate .row2 .btn{width:auto;margin-top:0;padding:10px 15px;flex:0 0 auto;white-space:nowrap}
+  .msg{font-size:12.5px;margin-top:10px;min-height:18px}
+  .msg.err{color:var(--red)}
+  .msg.ok{color:var(--green)}
+  .gate .btn{width:100%;margin-top:6px;padding:11px}
+  .hint{font-size:12px;color:var(--ink3);margin-top:14px;line-height:1.7}
+  code.uid{background:var(--blue-bg);border:1px solid #d6e4ff;border-radius:6px;
+    padding:3px 7px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;
+    user-select:all;word-break:break-all}
+
+  /* ---------- 概览卡 ---------- */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px;margin-bottom:16px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:13px 15px}
+  .stat .k{font-size:12px;color:var(--ink3)}
+  .stat .v{font-size:22px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
+  .stat .v small{font-size:12.5px;color:var(--ink3);font-weight:400;margin-left:2px}
+
+  /* ---------- 工具条 ---------- */
+  .bar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+  .bar input[type=search]{flex:1;min-width:190px;max-width:330px;padding:8px 12px;
+    border:1px solid var(--line);border-radius:8px;background:var(--card);outline:none}
+  .bar input[type=search]:focus{border-color:var(--blue)}
+  .bar .sp{flex:1}
+  .bar .note{font-size:12px;color:var(--ink3)}
+
+  /* ---------- 表格 ---------- */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line2);white-space:nowrap}
+  thead th{background:#fafbfd;font-weight:600;color:var(--ink2);font-size:12.5px;
+    position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}
+  thead th.sortable{cursor:pointer;user-select:none}
+  thead th.sortable:hover{color:var(--blue)}
+  thead th .arw{opacity:.28;margin-left:3px;font-size:10px}
+  thead th.on{color:var(--blue)}
+  thead th.on .arw{opacity:1}
+  tbody tr:hover{background:#fafcff}
+  #collegeTbl tbody tr.on{background:#e8f3ff}
+  #collegeTbl td,#collegeTbl th{padding:8px 12px;text-align:left;border-bottom:1px solid #f2f3f5}
+  #collegeTbl th{background:#f7f8fa;color:var(--ink3);font-size:12px}
+  #collegeTbl td.num,#collegeTbl th.num{text-align:right;font-variant-numeric:tabular-nums}
+  tbody tr.det{background:#f9fbff}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  td.c,th.c{text-align:center}
+  .name{font-weight:600}
+  /* 异常角标：挂在姓名下方另起一行，免得把「姓名」列撑得很宽。
+     注意 .tag 会继承 .name 的加粗，这里要还原。 */
+  .flags{display:block;margin-top:3px}
+  .flags .tag{font-weight:400;margin-right:4px}
+  .tag{display:inline-block;padding:1px 7px;border-radius:5px;font-size:11.5px;line-height:1.7}
+  .tag.ok{background:#e9f7f0;color:var(--green)}
+  .tag.warn{background:#fdf3e6;color:var(--amber)}
+  .tag.bad{background:#fdecec;color:var(--red)}
+  .tag.mut{background:#f1f3f6;color:var(--ink3)}
+  .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+  .exp{cursor:pointer;color:var(--blue);font-size:12.5px;user-select:none}
+
+  /* ---------- 展开明细 ---------- */
+  .detail td{padding:0;background:#f9fbff;border-bottom:1px solid var(--line)}
+  .detail .inner{padding:14px 16px 16px}
+  .dt{font-size:13px;font-weight:600;margin:2px 0 9px;color:var(--ink2)}
+  .dt .sub{font-weight:400;color:var(--ink3);font-size:12px;margin-left:6px}
+  table.mini{font-size:12.5px}
+  table.mini th,table.mini td{padding:6px 9px;white-space:normal}
+  table.mini thead th{position:static;background:#f4f7fb}
+  .q{max-width:430px;color:var(--ink2)}
+  /* 明细里的题目配图。MCT 几乎是纯图形题（25 题里 24 题没有文字题面），
+     只给一句「图形题」等于没给信息，必须把图带出来。 */
+  .qimg{display:block;margin-top:5px;max-height:96px;width:auto;
+    border:1px solid var(--line);border-radius:6px;background:#fff}
+  .mut{color:var(--ink3)}
+  .ans{font-weight:600}
+  .ans.no{color:var(--red)}
+  .ans.yes{color:var(--green)}
+  .empty{color:var(--ink3);font-size:12.5px;padding:6px 0}
+  .spacer{height:14px}
+
+  /* ---------- 错题详情：题目图 + 他的选择 / 正确选项对照 ---------- */
+  .qimgs{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start;margin-top:7px}
+  .qimgs figure{margin:0;max-width:150px}
+  .qimgs img{display:block;max-width:150px;max-height:110px;width:auto;height:auto;
+    border:1px solid var(--line);border-radius:6px;background:#fff;cursor:zoom-in}
+  .qimgs figcaption{font-size:11px;color:var(--ink3);margin-top:3px;line-height:1.4}
+  .qimgs figure.bad img{border-color:#e8b4b4;box-shadow:0 0 0 2px #fdecec}
+  .qimgs figure.good img{border-color:#a8d8bd;box-shadow:0 0 0 2px #e9f7f0}
+  .subtag{display:inline-block;font-size:11px;color:var(--ink3);margin-top:2px}
+  .zoom{position:fixed;inset:0;background:rgba(12,16,24,.86);z-index:120;cursor:zoom-out;
+    display:flex;align-items:center;justify-content:center;padding:20px}
+  .zoom img{max-width:94vw;max-height:88vh;background:#fff;padding:10px;border-radius:8px}
+
+  /* ---------- 错题分析面板 ---------- */
+  .modal{position:fixed;inset:0;background:rgba(15,20,30,.55);z-index:100;
+    display:flex;justify-content:center;align-items:flex-start;overflow:auto;padding:26px 14px}
+  .modal .box{background:#fff;border-radius:14px;max-width:1120px;width:100%;padding:22px 24px 26px;
+    box-shadow:0 18px 60px rgba(0,0,0,.22)}
+  .modal .mh{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+  .modal h2{font-size:18px;margin:0 0 4px}
+  .modal .lead{color:var(--ink2);font-size:12.5px;line-height:1.7;margin-bottom:16px}
+  .modal .filters{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .modal .filters select{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  .subcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:16px}
+  .subcard{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#fafbfd}
+  .subcard .k{font-size:12px;color:var(--ink3)}
+  .subcard .v{font-size:19px;font-weight:600;margin-top:3px;font-variant-numeric:tabular-nums}
+  .subcard .v small{font-size:12px;color:var(--ink3);font-weight:400}
+  .rank{width:100%;font-size:12.5px}
+  .rank th,.rank td{padding:7px 9px;border-bottom:1px solid var(--line2);text-align:left;white-space:normal}
+  .rank thead th{background:#f4f7fb;position:static;font-weight:600;color:var(--ink2)}
+  .rank tbody tr{cursor:pointer}
+  .rank tbody tr:hover{background:#fafcff}
+  .rank .pct{font-variant-numeric:tabular-nums;font-weight:600;color:var(--red)}
+  .rank .meter{height:6px;background:#eef1f5;border-radius:99px;overflow:hidden;margin-top:4px;min-width:90px}
+  .rank .meter>i{display:block;height:100%;background:var(--red)}
+  .rank .qt{color:var(--ink2);max-width:340px}
+  .rank .qt img{max-height:56px;width:auto;border:1px solid var(--line);border-radius:4px;display:block;margin-top:4px}
+  .whoWrong{padding:8px 12px 12px 30px;background:#fffafc;font-size:12.5px;color:var(--ink2);line-height:1.9}
+  .whoWrong .tag{margin-right:6px}
+
+  /* ---------- 提示条 ---------- */
+  .alert{background:#fff8f0;border:1px solid #f0dcc4;border-left:3px solid var(--amber);
+    border-radius:8px;padding:11px 14px;font-size:13px;color:#7a4b12;margin-bottom:14px;line-height:1.7}
+  .alert b{color:#5c3608}
+  .alert a{color:var(--blue)}
+  footer{margin-top:26px;color:var(--ink3);font-size:12px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>空间思维测评成绩看板</h1>
+    <a class="btn back-link" id="backToQuiz" href="../">返回工程图学</a>
+    <div class="who hide" id="who">
+      <span class="pill" id="whoTxt">—</span>
+      <button class="btn" id="reloadBtn">刷新数据</button>
+      <button class="btn" id="outBtn">退出登录</button>
+    </div>
+  </header>
+
+  <!-- ① 登录 -->
+  <div class="gate hide" id="gateLogin">
+    <h2>登录空间思维测评</h2>
+    <p class="lead">请使用已加入 WorkBuddy 成绩读取白名单的账号登录。</p>
+    <div class="field">
+      <label for="phone">手机号</label>
+      <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="11 位手机号" maxlength="11">
+    </div>
+    <div class="field">
+      <label for="code">短信验证码</label>
+      <div class="row2">
+        <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="6 位数字" maxlength="6">
+        <button class="btn" id="sendBtn" type="button" style="white-space:nowrap;padding:10px 14px">获取验证码</button>
+      </div>
+    </div>
+    <button class="btn primary" id="loginBtn" type="button">登录</button>
+    <div class="msg" id="loginMsg"></div>
+    <p class="hint"><a id="hostedBoard" class="hide" rel="noopener noreferrer" target="_blank">打开原成绩看板</a></p>
+  </div>
+
+  <!-- ② 已登录但不在白名单 -->
+  <div class="gate hide" id="gateDenied">
+    <h2>这个账号还没有权限</h2>
+    <p class="lead">登录成功，但当前账号不在管理员白名单里，因此读不到任何成绩数据。</p>
+    <div class="field">
+      <label>你的账号 ID（复制后发给管理员加白名单）</label>
+      <div><code class="uid" id="myUid">—</code></div>
+    </div>
+    <button class="btn" id="copyUidBtn" type="button" style="width:100%;margin-top:8px">复制账号 ID</button>
+    <p class="hint">加白名单后点「重新检查」即可进入。若你确定这是你自己的看板，请把这串 ID 交给当初部署的人。</p>
+    <button class="btn" id="recheckBtn" type="button" style="width:100%;margin-top:10px">重新检查</button>
+    <button class="btn" id="outBtn2" type="button" style="width:100%;margin-top:8px">退出登录</button>
+  </div>
+
+  <!-- ③ 看板 -->
+  <div id="board" class="hide">
+    <div class="alert hide" id="alertBox"></div>
+
+    <div class="stats" id="stats"></div>
+
+    <details class="panel" style="margin-top:14px;padding:14px 18px">
+      <summary><b>S/A/B/C 分档规则及全样本分布</b></summary>
+      <p class="note">按部分、试卷版本和题数分别分组，以答对题数计算百分等级。当前云端有效会话作为参照，学院和搜索筛选不重新定档。刷新数据后参照样本可能变化。</p>
+      <p class="note">S ≥ 75，A 为 50–不足 75，B 为 25–不足 50，C 低于 25。同分使用相同档次。参考组至少 20 场，组内全同分或评分信息不足时暂不分档。等级用于当前样本的描述性分析。</p>
+      <p class="note">MCT 画像按百分等级定档，平均每题反应时（秒）辅助解读各档的作答节奏。用时缺失不影响有效得分定档。</p>
+      <p class="note">百分等级计算依据 <a href="https://www.jp.ets.org/Media/Research/pdf/LIVINGSTON2ed.pdf#page=7" target="_blank" rel="noopener noreferrer">Livingston（2014，ETS）</a>。参照组和分界说明参考 <a href="https://www.testingstandards.net/uploads/7/6/6/4/76643089/standards_2014edition.pdf#page=114" target="_blank" rel="noopener noreferrer">AERA、APA、NCME（2014，第 5.8、5.21 条）</a>。</p>
+      <div class="scroll"><table>
+        <thead><tr><th>测评部分</th><th>试卷版本</th><th>题数</th><th>会话数</th><th>S</th><th>A</th><th>B</th><th>C</th><th>说明</th></tr></thead>
+        <tbody id="gradeCohorts"></tbody>
+      </table></div>
+    </details>
+
+    <!-- 学院对比：按推断出的学院汇总，点学院名即筛选到该学院 -->
+    <div class="panel" id="collegePanel" style="margin-top:14px">
+      <div style="padding:14px 18px 6px">
+        <b style="font-size:15px">学院对比</b>
+        <span class="note" style="margin-left:10px">学院由班级名推断，仅供分类查看；点学院名可筛选</span>
+      </div>
+      <div class="scroll">
+        <table id="collegeTbl">
+          <thead><tr>
+            <th>学院</th><th class="num">会话</th><th class="num">完整</th>
+            <th class="num">空间正确率</th><th class="num">MCT 正确率</th><th class="num">总用时中位</th>
+          </tr></thead>
+          <tbody id="collegeBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="bar">
+      <input type="search" id="q" placeholder="搜索姓名 / 学院 / 班级 / 学号">
+      <select class="btn" id="collegeFilter" style="padding:8px 10px" title="按学院筛选（由班级名推断）">
+        <option value="all">全部学院</option>
+      </select>
+      <select class="btn" id="onlyFilter" style="padding:8px 10px">
+        <option value="all">全部会话</option>
+        <option value="complete">只看两部分齐全</option>
+        <option value="incomplete">只看没做完的</option>
+        <option value="abnormal">只看可疑作答（超快）</option>
+      </select>
+      <select class="btn" id="gradePart" aria-label="分档筛选的测评部分">
+        <option value="mct">MCT 档次</option><option value="spatial">空间推理档次</option>
+      </select>
+      <select class="btn" id="gradeFilter" aria-label="筛选档次">
+        <option value="all">全部档次</option><option value="S">S</option><option value="A">A</option><option value="B">B</option><option value="C">C</option>
+        <option value="ungraded">暂未分档</option>
+      </select>
+      <span class="sp"></span>
+      <span class="note" id="cnt"></span>
+      <button class="btn primary" id="anaBtn">错题分析</button>
+      <button class="btn" id="expSumXlsx">导出总表 Excel</button>
+      <button class="btn" id="expSumCsv">导出总表 CSV</button>
+      <button class="btn" id="expTrlCsv">导出逐题明细 CSV</button>
+    </div>
+
+    <div class="panel">
+      <div class="scroll">
+        <table id="tbl">
+          <thead id="thead"></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer id="foot"></footer>
+  </div>
+
+  <!-- ④ 错题分析（班级层面）：按题错误率 / 构念短板 / 错在这题的学生 -->
+  <div class="modal hide" id="anaModal">
+    <div class="box">
+      <div class="mh">
+        <div>
+          <h2>错题分析 <small style="font-weight:400;color:var(--ink3);font-size:12.5px">按题、按构念看全班短板</small></h2>
+          <div class="lead" id="anaLead">—</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn" id="anaExport">导出分析 CSV</button>
+          <button class="btn" id="anaClose">关闭</button>
+        </div>
+      </div>
+      <div class="filters">
+        <select id="anaVer">
+          <option value="all">全部版本</option>
+          <option value="cur" selected>只看现行版（mrt-2.0 / mct-2.0）</option>
+          <option value="old">只看旧版本</option>
+        </select>
+        <select id="anaPart">
+          <option value="all">两部分</option>
+          <option value="spatial">空间推理 MRT</option>
+          <option value="mct">心理切割 MCT</option>
+        </select>
+        <select id="anaCollege">
+          <option value="all">全部学院</option>
+        </select>
+        <span class="note" id="anaCount"></span>
+      </div>
+      <div class="subcards" id="anaSubs"></div>
+      <div class="scroll" style="max-height:52vh;overflow:auto">
+        <table class="rank" id="anaRank"></table>
+      </div>
+      <p class="lead" style="margin:12px 0 0">点击任意一行可展开「错在这道题的学生名单」。错误率 = 错的人数 ÷ 作过这道题的人数；只统计作答人数 ≥ 2 的题，避免单人噪声。</p>
+    </div>
+  </div>
+
+  <!-- ⑤ 题目大图预览 -->
+  <div class="zoom hide" id="zoom"><img id="zoomImg" alt="题目大图"></div>
+
+</div>
+
+<script src="./config.js"></script>
+<script src="./grades.js"></script>
+<script src="./board-data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4-dev.71e5d1e.202611161655/lib/index.global.js" integrity="sha384-6yxnkOdsYedUWX/Z+ulluqqMcfvl4EimVdKA7jFGD8P8a6yUWNPqK+du0PSKiGWJ" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" integrity="sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw" crossorigin="anonymous"></script>
+<script>
+/* ============================================================
+   成绩看板 —— 学生看不到，只有白名单账号能读到数据。
+   安全边界在数据库：results 的 SELECT 策略是 is_admin()，
+   白名单在 admin_uids 表。前端这里只是 UI 门，不是防线。
+   ============================================================ */
+
+var CLOUD_CFG = window.SPATIAL_ASSESSMENT_CONFIG || {};
+
+var $ = function(s){ return document.querySelector(s); };
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){
+  return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+function fmtMs(x){ return x==null ? '—' : Math.round(x); }
+function fmtPct(x){ return x==null ? '—' : (x*100).toFixed(1) + '%'; }
+function fmtNum(x,d){ return x==null ? '—' : Number(x).toFixed(d==null?1:d); }
+function fmtTime(t){
+  if(!t) return '—';
+  var d = new Date(t);
+  if(isNaN(d)) return '—';
+  var p = function(n){ return (n<10?'0':'')+n; };
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+}
+function dur(s){
+  if(s==null) return '—';
+  var n = Number(s);
+  if(n < 60) return n.toFixed(0) + ' 秒';
+  return Math.floor(n/60) + ' 分 ' + Math.round(n%60) + ' 秒';
+}
+function med(a){
+  if(!a || !a.length) return null;
+  var b = a.slice().sort(function(x,y){return x-y;}), m = b.length>>1;
+  return b.length%2 ? b[m] : (b[m-1]+b[m])/2;
+}
+
+var cloud = null;
+function getCloud(){
+  if(cloud) return cloud;
+  cloud = SpatialBoardData.createCloud(CLOUD_CFG);
+  return cloud;
+}
+
+/* ---------------- 登录 ---------------- */
+var pendingOtp = null;
+var cdTimer = null;
+
+function setMsg(el, text, cls){
+  el.className = 'msg' + (cls ? ' ' + cls : '');
+  el.textContent = text || '';
+}
+function phoneOK(m){
+  if(!/^1\d{10}$/.test(m)){ setMsg($('#loginMsg'), '请输入正确的 11 位手机号', 'err'); return false; }
+  setMsg($('#loginMsg'), ''); return true;
+}
+function startCd(sec){
+  var b = $('#sendBtn'), t = sec;
+  b.disabled = true; b.textContent = t + ' 秒后重发';
+  clearInterval(cdTimer);
+  cdTimer = setInterval(function(){
+    t--;
+    if(t <= 0){ clearInterval(cdTimer); b.disabled = false; b.textContent = '获取验证码'; }
+    else b.textContent = t + ' 秒后重发';
+  }, 1000);
+}
+
+function sendCode(){
+  var c = getCloud();
+  if(!c){ setMsg($('#loginMsg'), '云端组件未能载入，请检查网络后刷新。', 'err'); return; }
+  var phone = $('#phone').value.trim();
+  if(!phoneOK(phone)) return;
+  var b = $('#sendBtn'); b.disabled = true;
+  setMsg($('#loginMsg'), '正在发送…');
+  c.auth.sendOtp({ phone: phone }).then(function(r){
+    if(r.error){ b.disabled = false; setMsg($('#loginMsg'), r.error.message || '发送失败', 'err'); return; }
+    pendingOtp = { phone: phone, verificationId: r.data.verificationId, isExistingUser: r.data.isExistingUser };
+    setMsg($('#loginMsg'), '验证码已发送，请查看短信', 'ok');
+    startCd(60);
+  }, function(e){
+    b.disabled = false; setMsg($('#loginMsg'), String(e && e.message || e), 'err');
+  });
+}
+
+function doLogin(){
+  var c = getCloud();
+  if(!c){ setMsg($('#loginMsg'), '云端组件未能载入，请检查网络后刷新。', 'err'); return; }
+  var phone = $('#phone').value.trim();
+  var token = $('#code').value.trim();
+  if(!phoneOK(phone)) return;
+  if(!pendingOtp || pendingOtp.phone !== phone){
+    setMsg($('#loginMsg'), '请先点「获取验证码」', 'err'); return;
+  }
+  if(!/^\d{4,8}$/.test(token)){ setMsg($('#loginMsg'), '请输入收到的验证码', 'err'); return; }
+  var b = $('#loginBtn'); b.disabled = true;
+  setMsg($('#loginMsg'), '正在登录…');
+  c.auth.verifyOtp({
+    phone: pendingOtp.phone,
+    verificationId: pendingOtp.verificationId,
+    isExistingUser: pendingOtp.isExistingUser,
+    token: token
+  }).then(function(r){
+    b.disabled = false;
+    if(r.error){ setMsg($('#loginMsg'), r.error.message || '登录失败', 'err'); return; }
+    pendingOtp = null;
+    setMsg($('#loginMsg'), '');
+    afterLogin();
+  }, function(e){
+    b.disabled = false; setMsg($('#loginMsg'), String(e && e.message || e), 'err');
+  });
+}
+
+function signOut(){
+  var c = getCloud();
+  if(!c){ location.reload(); return; }
+  c.auth.signOut().then(function(){ location.reload(); }, function(){ location.reload(); });
+}
+
+function show(which){
+  $('#gateLogin').classList.toggle('hide', which !== 'login');
+  $('#gateDenied').classList.toggle('hide', which !== 'denied');
+  $('#board').classList.toggle('hide', which !== 'board');
+  $('#who').classList.toggle('hide', which === 'login');
+}
+
+function afterLogin(){
+  var c = getCloud();
+  c.auth.getSession().then(function(r){
+    var s = r && r.data;
+    if(!s || !s.user){ show('login'); return; }
+    $('#whoTxt').textContent = s.user.phone || s.user.email || '已登录';
+    /* 白名单判定交给数据库：is_admin() 只看得到自己那一行，学生恒为 false */
+    c.database.rpc('is_admin').then(function(x){
+      if(x && !x.error && x.data === true){ show('board'); loadAll(); }
+      else if(x && !x.error){
+        $('#myUid').textContent = s.user.id || '(未取到)';
+        show('denied');
+      } else {
+        $('#myUid').textContent = s.user.id || '(未取到)';
+        show('denied');
+      }
+    }, function(){
+      $('#myUid').textContent = s.user.id || '(未取到)';
+      show('denied');
+    });
+  }, function(){ show('login'); });
+}
+
+/* ---------------- 拉全量数据（分页，避免默认 1000 行截断） ---------------- */
+var ROWS = [];        /* results 原始行 */
+var EXAM = null;      /* 题库，用来把题号翻成题面 */
+
+function loadAll(){
+  var c = getCloud();
+  setFoot('正在读取数据…');
+  var jobs = [SpatialBoardData.fetchResults(c)];
+  if(!EXAM && CLOUD_CFG.questionAssets) jobs.push(
+    /* 全量题库索引（S01–S30 + M117–M141）：覆盖 full-1.0 到 2.0 所有历史版本。
+       原先只读 ../data/exam.json —— 拆分后那是 MRT 单卷、没有 mct 字段，
+       导致所有 MCT 错题都显示「题库里没有第 N 题」。 */
+    fetch('./data/question_bank.json')
+      .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+
+      .catch(function(e){ console.warn('题库未载入，明细只能显示题号：', e); return null; })
+  );
+
+  Promise.all(jobs).then(function(res){
+    ROWS = res[0] || [];
+    if(res[1]) EXAM = res[1];
+    build();
+    setFoot('');
+  }).catch(function(e){
+    var m = String(e && e.message || e);
+    setFoot('');
+    if(/42501|permission|row-level/i.test(m)){
+      alertBox('服务器拒绝了读取请求。可能这个账号刚被移出白名单，或数据库策略有变化。');
+    } else {
+      alertBox('读取失败：' + esc(m));
+    }
+    build();
+  });
+}
+
+function setFoot(t){ $('#foot').textContent = t || ''; }
+function alertBox(html){
+  var el = $('#alertBox');
+  if(!html){ el.classList.add('hide'); el.innerHTML = ''; return; }
+  el.classList.remove('hide');
+  el.innerHTML = html;
+}
+
+/* ---------------- 学院推断 ----------------
+   数据源里没有 college 字段，只有 class_name，且历史填写格式很乱：
+     "机械2601" / "机械 2606" / "环境（新能源）2601" /
+     "环境类2601（新能源）（能环）" / "卓机2601" / "土门2601"(错字) …
+   这里按关键词推断学院，只用于**看板分类展示**，不写回数据库、不改学生端表单。
+   匹配不到的落到「未分类」，不会硬塞进某个学院 —— 宁可漏，不可错分。
+   规则按「先特殊后一般」排列：卓机/卓高要先于通用词命中。
+*/
+var collegeOf = SpatialBoardData.collegeOf;
+
+/* ---------------- 把 results 的两行并成一个学生 ---------------- */
+var SESSIONS = [];
+
+function buildSessions(){
+  var map = Object.create(null);
+  ROWS.forEach(function(r){
+    var k = r.session_id;
+    if(k == null || String(k).trim() === '' || !['spatial', 'mct'].includes(r.part)) return;
+    if(!map[k]) map[k] = {
+      sid: k, name: r.name, cls: r.class_name, no: r.student_no,
+      college: collegeOf(r.class_name),
+      parts: {}, first: r.created_at, last: r.created_at
+    };
+    // fetchAll returns newest submissions first. Retain one row per session and part.
+    if(!map[k].parts[r.part]) map[k].parts[r.part] = r;
+    if(r.created_at < map[k].first) map[k].first = r.created_at;
+    if(r.created_at > map[k].last)  map[k].last  = r.created_at;
+  });
+  return Object.keys(map).map(function(k){ return map[k]; });
+}
+
+/* 从 trials 里算出「错题相对本部分速度是偏快还是偏慢」以及错题清单 */
+function wrongsOf(part){
+  if(!part || !Array.isArray(part.trials)) return [];
+  var base = part.med_rt_correct;
+  return part.trials.filter(function(t){ return t && t.correct === false; })
+    .map(function(t){
+      return {
+        block: part.part, no: t.no, id: t.item_id,
+        response: t.response, answer: t.answer,
+        rt: t.rt_ms, revised: !!t.revised, nrev: t.n_revisions || 0,
+        pace: (base && t.rt_ms > base) ? '偏慢' : '偏快'
+      };
+    });
+}
+
+/* 题面 / 选项文字：从题库里取，取不到就退回「第 N 题」 */
+function itemOf(block, itemId, no){
+  if(!EXAM) return null;
+  var arr = block === 'mct' ? (EXAM.mct && EXAM.mct.items) : (EXAM.spatial && EXAM.spatial.items);
+  if(!arr) return null;
+  for(var i=0;i<arr.length;i++){
+    if(itemId && arr[i].id === itemId) return arr[i];
+    if(no != null && arr[i].no === no) return arr[i];
+  }
+  return null;
+}
+function qText(block, itemId, no){
+  var it = itemOf(block, itemId, no);
+  if(!it) return '';
+  var ps = (it.body || []).filter(function(b){ return b.t === 'p'; }).map(function(b){ return b.text; });
+  return ps.join(' ').replace(/\s+/g,' ').trim();
+}
+function optText(block, itemId, no, label){
+  if(!label) return '';
+  var it = itemOf(block, itemId, no);
+  if(!it || !it.options) return label;
+  for(var i=0;i<it.options.length;i++){
+    if(it.options[i].label === label){
+      return label + (it.options[i].text ? '（' + it.options[i].text + '）' : '');
+    }
+  }
+  return label;
+}
+/* 题图与题库一同随管理员路由提供。 */
+function fixSrc(src){
+  return typeof src === 'string' && src.startsWith('./media/') ? src : null;
+}
+function stemImgs(block, itemId, no){
+  var it = itemOf(block, itemId, no);
+  if(!it) return [];
+  return (it.body || []).filter(function(b){ return b.t === 'img' && b.src; })
+           .map(function(b){ return fixSrc(b.src); });
+}
+function optImg(block, itemId, no, label){
+  var it = itemOf(block, itemId, no);
+  if(!it || !it.options || !label) return null;
+  for(var i=0;i<it.options.length;i++){
+    if(it.options[i].label === label) return fixSrc(it.options[i].img);
+  }
+  return null;
+}
+/* 题面单元格。三种「没有题面」要分清：
+     ① 题库里根本没这一题 —— 真问题，报出来
+     ② 纯图形题无文字     —— 正常（MCT 几乎全是）
+     ③ 有题面文字 + 配图   —— 图必须一起给，否则没法分析他为什么选错。
+   图中给出「题目图 / 他选的图 / 正确选项图」三栏对照：MCT 考的是切割面形状，
+   只看文字选项字母等于没给信息。点图可放大看细节。 */
+function figHtml(src, caption, cls){
+  if(!src) return '';
+  return '<figure class="' + cls + '"><img loading="lazy" src="' + esc(src) + '" '
+       + 'data-zoom="' + esc(src) + '" alt="' + esc(caption) + '">'
+       + '<figcaption>' + esc(caption) + '</figcaption></figure>';
+}
+function qCell(t){
+  var it = itemOf(t.block, t.id, t.no);
+  if(!it) return '<span class="mut">（题库里没有第 ' + t.no + ' 题）</span>';
+  var txt = qText(t.block, t.id, t.no);
+  var out = txt
+    ? esc(txt.slice(0, 120)) + (txt.length > 120 ? '…' : '')
+    : '<span class="mut">（图形题，无文字题面）</span>';
+  var figs = '';
+  stemImgs(t.block, t.id, t.no).forEach(function(src, i){
+    figs += figHtml(src, '题目图' + (i ? ' ' + (i+1) : ''), '');
+  });
+  if(t.response){
+    figs += figHtml(optImg(t.block, t.id, t.no, t.response), '他选 ' + t.response, 'bad');
+  }
+  if(t.answer && t.answer !== t.response){
+    figs += figHtml(optImg(t.block, t.id, t.no, t.answer), '正确 ' + t.answer, 'good');
+  }
+  if(figs) out += '<div class="qimgs">' + figs + '</div>';
+  return out;
+}
+
+/* ---------------- 排序状态 ---------------- */
+var sortKey = 'last', sortDir = -1;
+
+function valOf(s, key){
+  var SP = s.parts.spatial, MC = s.parts.mct;
+  switch(key){
+    case 'name':   return s.name || '';
+    case 'cls':    return s.cls || '';
+    case 'college':return s.college || '未分类';
+    case 'no':     return s.no || '';
+    case 'spAcc':  return SP && SP.correct != null ? SP.correct : -1;
+    case 'spPc':   return SP && SP.pc != null ? Number(SP.pc) : -1;
+    case 'spGrade':return s.grades.spatial?.percentile ?? -1;
+    case 'mcMeanTime':return MC ? SpatialGrades.meanItemSeconds(MC) ?? -1 : -1;
+    case 'mcGrade':return s.grades.mct?.percentile ?? -1;
+    case 'spCes':  return SP && SP.ces != null ? Number(SP.ces) : -1;
+    case 'mcAcc':  return MC && MC.correct != null ? MC.correct : -1;
+    case 'mcPc':   return MC && MC.pc != null ? Number(MC.pc) : -1;
+    case 'mcCes':  return MC && MC.ces != null ? Number(MC.ces) : -1;
+    case 'rt':     return SP && SP.med_rt_correct != null ? Number(SP.med_rt_correct) : 1e9;
+    case 'dur':    return ((SP?Number(SP.duration_sec)||0:0)+(MC?Number(MC.duration_sec)||0:0));
+    case 'rev':    return (SP?SP.n_revisions||0:0)+(MC?MC.n_revisions||0:0);
+    case 'last':   return s.last || '';
+    default:       return '';
+  }
+}
+
+var COLS = [
+  { k:'name',  t:'姓名' },
+  { k:'college', t:'学院' },
+  { k:'cls',   t:'班级' },
+  { k:'no',    t:'学号' },
+  { k:'spAcc', t:'空间<br>答对', num:true },
+  { k:'spPc',  t:'空间<br>正确率', num:true },
+  { k:'spGrade', t:'空间<br>档次' },
+  { k:'spCes', t:'空间<br>效率分', num:true },
+  { k:'mcAcc', t:'MCT<br>答对', num:true },
+  { k:'mcPc',  t:'MCT<br>正确率', num:true },
+  { k:'mcGrade', t:'MCT<br>档次及画像' },
+  { k:'mcMeanTime', t:'MCT 平均每题<br>反应时（秒）', num:true },
+  { k:'mcCes', t:'MCT<br>效率分', num:true },
+  { k:'rt',    t:'答对题中位<br>反应时(ms)', num:true },
+  { k:'dur',   t:'总用时', num:true },
+  { k:'rev',   t:'改动<br>题数', num:true },
+  { k:'last',  t:'最后提交' }
+];
+
+/* loadAll() 的渲染入口。
+   ⚠ 这里原先只在 loadAll 里写了 build()，却没有定义它 —— Promise 链里会抛
+   ReferenceError，被 catch 接住后显示「读取失败：build is not defined」，表格永远是空的。
+   老师登录后看到的就是一张空白看板。必须保留这个定义。 */
+function build(){
+  SESSIONS = buildSessions();
+  const reports = SpatialGrades.assign(SESSIONS);
+  $('#gradeCohorts').innerHTML = reports.map(function(group){
+    const part = group.part === 'spatial' ? '空间推理' : 'MCT';
+    const counts = SpatialGrades.bands.map(band => '<td>' + (group.reason ? '—' : group.counts[band]) + '</td>').join('');
+    return '<tr><td>' + part + '</td><td>' + esc(group.version) + '</td><td>' + group.total + '</td><td>'
+      + group.n + '</td>' + counts + '<td>' + (group.reason || '已分档') + '</td></tr>';
+  }).join('') || '<tr><td colspan="9">暂无符合条件的成绩</td></tr>';
+  fillCollegeFilter();
+  renderCollege();
+  renderHead();
+  renderRows();
+}
+
+function renderHead(){
+  var h = '<tr>';
+  COLS.forEach(function(c){
+    var on = (sortKey === c.k);
+    h += '<th class="sortable' + (on?' on':'') + (c.num?' num':'') + '" data-k="' + c.k + '">'
+      + c.t + '<span class="arw">' + (on ? (sortDir>0?'▲':'▼') : '▾') + '</span></th>';
+  });
+  h += '<th class="c">明细</th></tr>';
+  $('#thead').innerHTML = h;
+  Array.prototype.forEach.call($('#thead').querySelectorAll('th.sortable'), function(th){
+    th.addEventListener('click', function(){
+      var k = th.getAttribute('data-k');
+      if(sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = (k==='name'||k==='cls'||k==='no')?1:-1; }
+      renderHead(); renderRows();
+    });
+  });
+}
+
+function renderStat(list){
+  var done = list.filter(function(s){ return s.parts.spatial && s.parts.mct; }).length;
+  var spPc = [], mcPc = [];
+  list.forEach(function(s){
+    if(s.parts.spatial && s.parts.spatial.pc != null) spPc.push(Number(s.parts.spatial.pc));
+    if(s.parts.mct && s.parts.mct.pc != null) mcPc.push(Number(s.parts.mct.pc));
+  });
+  var card = function(k,v,u){
+    return '<div class="stat"><div class="k">'+k+'</div><div class="v">'+v+(u?'<small>'+u+'</small>':'')+'</div></div>';
+  };
+  var sus = list.filter(function(s){ return totalDur(s) > 0 && totalDur(s) < 120; }).length;
+  $('#stats').innerHTML =
+    card('作答会话', list.length) +
+    card('两部分齐全', done) +
+    card('平均空间正确率', spPc.length ? (spPc.reduce(function(a,b){return a+b;},0)/spPc.length*100).toFixed(1) : '—', spPc.length?'%':'') +
+    card('平均 MCT 正确率', mcPc.length ? (mcPc.reduce(function(a,b){return a+b;},0)/mcPc.length*100).toFixed(1) : '—', mcPc.length?'%':'') +
+    card('总时长不足 2 分钟', sus, '个');
+}
+function totalDur(s){
+  var a = s.parts.spatial ? Number(s.parts.spatial.duration_sec)||0 : 0;
+  var b = s.parts.mct ? Number(s.parts.mct.duration_sec)||0 : 0;
+  return a + b;
+}
+
+/* 学院对比表：用「全量会话」分组统计，不受当前学院筛选影响，
+   这样老师点表里的学院名时才不会因为表格重绘而丢失对比表。 */
+function renderCollege(){
+  var groups = {};
+  SESSIONS.forEach(function(s){
+    var c = s.college || '未分类';
+    if(!groups[c]) groups[c] = [];
+    groups[c].push(s);
+  });
+  var names = Object.keys(groups).sort(function(a,b){ return groups[b].length - groups[a].length; });
+  var h = '';
+  names.forEach(function(c){
+    var L = groups[c], spPc = [], mcPc = [], durs = [];
+    L.forEach(function(s){
+      if(s.parts.spatial && s.parts.spatial.pc != null) spPc.push(Number(s.parts.spatial.pc));
+      if(s.parts.mct && s.parts.mct.pc != null) mcPc.push(Number(s.parts.mct.pc));
+      var d = totalDur(s); if(d > 0) durs.push(d);
+    });
+    var avg = function(a){ return a.length ? (a.reduce(function(x,y){return x+y;},0)/a.length*100).toFixed(1)+'%' : '—'; };
+    var md = function(){
+      if(!durs.length) return '—';
+      var b = durs.slice().sort(function(x,y){return x-y;}), m = b.length>>1;
+      var v = b.length%2 ? b[m] : (b[m-1]+b[m])/2;
+      return v < 60 ? Math.round(v)+' 秒' : Math.floor(v/60)+' 分 '+Math.round(v%60)+' 秒';
+    };
+    var sel = $('#collegeFilter').value;
+    var full = L.filter(function(s){ return s.parts.spatial && s.parts.mct; }).length;
+    h += '<tr' + (sel === c ? ' class="on"' : '') + ' data-college="' + esc(c) + '" style="cursor:pointer">'
+      + '<td><b>' + esc(c) + '</b></td>'
+      + '<td class="num">' + L.length + '</td>'
+      + '<td class="num">' + full + '</td>'
+      + '<td class="num">' + avg(spPc) + '</td>'
+      + '<td class="num">' + avg(mcPc) + '</td>'
+      + '<td class="num">' + md() + '</td></tr>';
+  });
+  $('#collegeBody').innerHTML = h;
+  Array.prototype.forEach.call($('#collegeBody').querySelectorAll('tr[data-college]'), function(tr){
+    tr.addEventListener('click', function(){
+      var c = tr.getAttribute('data-college');
+      var sel = $('#collegeFilter');
+      sel.value = (sel.value === c) ? 'all' : c;
+      renderRows();
+    });
+  });
+}
+
+var filtered = [];
+/* 用全量会话填充学院下拉，只在首次构建时做，避免筛选时选项跳动 */
+function fillCollegeFilter(){
+  var sel = $('#collegeFilter');
+  var cur = sel.value || 'all';
+  var counts = {};
+  SESSIONS.forEach(function(s){ var c = s.college || '未分类'; counts[c] = (counts[c]||0)+1; });
+  var names = Object.keys(counts).sort(function(a,b){ return (counts[b]-counts[a]) || a.localeCompare(b,'zh-Hans-CN'); });
+  var h = '<option value="all">全部学院</option>';
+  names.forEach(function(n){ h += '<option value="' + esc(n) + '">' + esc(n) + '（' + counts[n] + '）</option>'; });
+  sel.innerHTML = h;
+  sel.value = (cur === 'all' || counts[cur]) ? cur : 'all';
+}
+
+function applyFilter(){
+  var q = $('#q').value.trim().toLowerCase();
+  var mode = $('#onlyFilter').value;
+  var college = $('#collegeFilter').value;
+  var part = $('#gradePart').value, grade = $('#gradeFilter').value;
+  filtered = SESSIONS.filter(function(s){
+    if(grade === 'ungraded' ? s.grades[part] : grade !== 'all' && s.grades[part]?.band !== grade) return false;
+    if(q){
+      var blob = ((s.name||'')+' '+(s.college||'')+' '+(s.cls||'')+' '+(s.no||'')).toLowerCase();
+      if(blob.indexOf(q) < 0) return false;
+    }
+    if(college && college !== 'all' && (s.college || '未分类') !== college) return false;
+    var full = !!(s.parts.spatial && s.parts.mct);
+    if(mode === 'complete'   && !full) return false;
+    if(mode === 'incomplete' &&  full) return false;
+    if(mode === 'abnormal'){
+      var d = totalDur(s);
+      if(!(d > 0 && d < 120)) return false;
+    }
+    return true;
+  });
+  filtered.sort(function(a,b){
+    var x = valOf(a, sortKey), y = valOf(b, sortKey);
+    if(typeof x === 'string' || typeof y === 'string'){
+      return String(x).localeCompare(String(y), 'zh-Hans-CN') * sortDir;
+    }
+    return (x - y) * sortDir;
+  });
+  $('#cnt').textContent = '共 ' + filtered.length + ' 个会话';
+}
+
+function gradeCell(grade, isMct){
+  if(!grade) return '<td>—</td>';
+  return '<td><span class="tag" title="同版百分等级 ' + grade.percentile.toFixed(2)
+    + ' · 参照 ' + grade.n + ' 场">' + grade.band + (isMct ? ' · ' + SpatialGrades.profiles[grade.band] : '') + '</span></td>';
+}
+
+function renderRows(){
+  applyFilter();
+  renderStat(filtered);
+  var sp = 0, mc = 0;
+  var h = '';
+  filtered.forEach(function(s){
+    var SP = s.parts.spatial, MC = s.parts.mct;
+    var full = !!(SP && MC);
+    var d = totalDur(s);
+    var sus = (d > 0 && d < 120);
+    var tag = full ? '<span class="tag ok">两部分齐全</span>'
+            : (SP ? '<span class="tag warn">缺 MCT</span>' : '<span class="tag warn">缺空间推理</span>');
+    if(sus) tag += ' <span class="tag bad">时长可疑</span>';
+    /* 表格里的异常角标：只标「有问题」的 —— 正常的什么都不显示。
+       之前这个 tag 只出现在展开后的明细里，于是概览卡说「1 个时长可疑」，
+       老师却没法在总表上找出是哪一位，只能一个个点开看。 */
+    var flags = '';
+    if(!full) flags += '<span class="tag warn">' + (SP ? '缺 MCT' : '缺空间') + '</span>';
+    if(sus)  flags += '<span class="tag bad">时长可疑</span>';
+    if(SP) sp += SP.n_wrong||0;
+    if(MC) mc += MC.n_wrong||0;
+    var rid = 'd_' + s.sid;
+    h += '<tr data-sid="' + esc(s.sid) + '">'
+      + '<td class="name">' + esc(s.name)
+      + (flags ? '<span class="flags">' + flags + '</span>' : '') + '</td>'
+      + '<td>' + esc(s.college || '未分类') + '</td>'
+      + '<td>' + esc(s.cls) + '</td>'
+      + '<td class="mono">' + esc(s.no) + '</td>'
+      + '<td class="num">' + (SP && SP.correct != null ? SP.correct + ' / ' + SP.total : '—') + '</td>'
+      + '<td class="num">' + fmtPct(SP && SP.pc != null ? Number(SP.pc) : null) + '</td>'
+      + gradeCell(s.grades.spatial)
+      + '<td class="num">' + fmtNum(SP && SP.ces != null ? Number(SP.ces) : null) + '</td>'
+      + '<td class="num">' + (MC && MC.correct != null ? MC.correct + ' / ' + MC.total : '—') + '</td>'
+      + '<td class="num">' + fmtPct(MC && MC.pc != null ? Number(MC.pc) : null) + '</td>'
+      + gradeCell(s.grades.mct, true)
+      + '<td class="num">' + fmtNum(MC ? SpatialGrades.meanItemSeconds(MC) : null, 2) + '</td>'
+      + '<td class="num">' + fmtNum(MC && MC.ces != null ? Number(MC.ces) : null) + '</td>'
+      + '<td class="num">' + (SP && SP.med_rt_correct != null ? fmtMs(Number(SP.med_rt_correct)) : '—') + '</td>'
+      + '<td class="num">' + dur(d) + '</td>'
+      + '<td class="num">' + (((SP?SP.n_revisions||0:0)+(MC?MC.n_revisions||0:0)) || '0') + '</td>'
+      + '<td class="mono">' + fmtTime(s.last) + '</td>'
+      + '<td class="c"><span class="exp" data-exp="' + rid + '">展开 ▾</span></td>'
+      + '</tr>';
+    h += '<tr class="detail hide" id="' + rid + '"><td colspan="' + (COLS.length+1) + '"><div class="inner">'
+      + detailHTML(s, tag) + '</div></td></tr>';
+  });
+  if(!filtered.length) h = '<tr><td colspan="' + (COLS.length+1) + '" class="empty" style="padding:22px;text-align:center">没有符合条件的记录</td></tr>';
+  $('#tbody').innerHTML = h;
+  Array.prototype.forEach.call($('#tbody').querySelectorAll('.exp'), function(a){
+    a.addEventListener('click', function(){
+      var tr = document.getElementById(a.getAttribute('data-exp'));
+      var open = !tr.classList.contains('hide');
+      tr.classList.toggle('hide', open);
+      a.textContent = open ? '展开 ▾' : '收起 ▴';
+    });
+  });
+}
+
+function detailHTML(s, tag){
+  var out = '<div class="dt">' + esc(s.name) + '　' + esc(s.college || '未分类') + '　' + esc(s.cls) + '　' + esc(s.no)
+    + '<span class="sub">会话 ' + esc(s.sid) + '　' + tag + '</span></div>';
+  ['spatial','mct'].forEach(function(bk){
+    var p = s.parts[bk];
+    var label = bk === 'spatial' ? '第一部分 · 空间推理量表' : '第二部分 · 心理切割测验 MCT';
+    if(!p){
+      out += '<div class="dt">' + label + '<span class="sub">没有这一部分的记录</span></div>'
+           + '<div class="empty">这位学生没有提交该部分（可能中途退出，或没等上传完就关闭了页面）。</div><div class="spacer"></div>';
+      return;
+    }
+    var w = wrongsOf(p);
+    var ver = (p.summary && p.summary.exam_version) || '—';
+    out += '<div class="dt">' + label
+      + '<span class="sub">答对 ' + (p.correct==null?'—':p.correct) + ' / ' + p.total
+      + '　正确率 ' + fmtPct(p.pc!=null?Number(p.pc):null)
+      + '　效率分 ' + fmtNum(p.ces!=null?Number(p.ces):null)
+      + '　用时 ' + dur(p.duration_sec)
+      + '　改动 ' + (p.n_revisions||0) + ' 题　卷版本 ' + esc(ver) + '</span></div>';
+    if(!w.length){
+      out += '<div class="empty">这一部分没有错题。</div>';
+    } else {
+      out += '<div class="scroll"><table class="mini"><thead><tr>'
+        + '<th>原题号<br>/ 构念</th><th>题面（点图可放大）</th><th>他的选择</th><th>正确答案</th>'
+        + '<th class="num">反应时</th><th class="c">改动</th><th class="c">节奏</th>'
+        + '</tr></thead><tbody>';
+      w.sort(function(a,b){ return a.no - b.no; });
+      w.forEach(function(t){
+        var it = itemOf(t.block, t.id, t.no);
+        out += '<tr>'
+          + '<td class="mono">' + t.no
+          + (it && it.sub_name ? '<span class="subtag">' + esc(it.sub_name) + '</span>' : '') + '</td>'
+          + '<td class="q">' + qCell(t) + '</td>'
+          + '<td class="ans no">' + esc(optText(t.block, t.id, t.no, t.response)) + '</td>'
+          + '<td class="ans yes">' + esc(optText(t.block, t.id, t.no, t.answer)) + '</td>'
+          + '<td class="num">' + fmtMs(t.rt) + '</td>'
+          + '<td class="c">' + (t.revised ? '<span class="tag mut">改过 ' + t.nrev + ' 次</span>' : '—') + '</td>'
+          + '<td class="c">' + t.pace + '</td>'
+          + '</tr>';
+      });
+      out += '</tbody></table></div>';
+    }
+    out += '<div class="spacer"></div>';
+  });
+  out += '<div class="empty" style="padding:0">「节奏」= 该题反应时相对<b>本部分答对题的中位反应时</b>偏快还是偏慢。'
+       + '反应时是首次作答的时间；改过的题另外留有首次选择。'
+       + '<br>题号是<b>原版题号</b>（精简卷里显示的是卷内序号，两者不同）；'
+       + '题目图、他选的图、正确选项图均可点击放大。历史各版本记录都按同一套题库回溯。</div>';
+  return out;
+}
+
+/* ---------------- 导出 ---------------- */
+var {download, csvBlob, stamp} = SpatialBoardData;
+
+function summaryRows(){
+  var head = ['姓名','学院','班级','学号','会话ID',
+    '空间_答对','空间_总题','空间_正确率','空间_效率分','空间_用时秒','空间_中位反应时ms','空间_错题数','空间_改动题数',
+    'MCT_答对','MCT_总题','MCT_正确率','MCT_效率分','MCT_用时秒','MCT_中位反应时ms','MCT_错题数','MCT_改动题数',
+    '总用时秒','完整度','首次提交','最后提交',
+    '空间_卷版本','空间_档次','空间_百分等级','空间_参考场次',
+    'MCT_卷版本','MCT_档次','MCT_百分等级','MCT_参考场次','MCT_画像','MCT_平均每题反应时秒'];
+  var rows = [head];
+  filtered.forEach(function(s){
+    var A = s.parts.spatial, B = s.parts.mct;
+    rows.push([
+      s.name, s.college || '未分类', s.cls, s.no, s.sid,
+      A?A.correct:'', A?A.total:'', A&&A.pc!=null?Number(A.pc).toFixed(4):'', A&&A.ces!=null?Number(A.ces).toFixed(2):'',
+      A?A.duration_sec:'', A&&A.med_rt_correct!=null?Math.round(Number(A.med_rt_correct)):'', A?A.n_wrong:'', A?A.n_revisions:'',
+      B?B.correct:'', B?B.total:'', B&&B.pc!=null?Number(B.pc).toFixed(4):'', B&&B.ces!=null?Number(B.ces).toFixed(2):'',
+      B?B.duration_sec:'', B&&B.med_rt_correct!=null?Math.round(Number(B.med_rt_correct)):'', B?B.n_wrong:'', B?B.n_revisions:'',
+      totalDur(s).toFixed(1),
+      (A&&B)?'两部分齐全':(A?'缺MCT':'缺空间推理'),
+      fmtTime(s.first), fmtTime(s.last),
+      A?.summary?.exam_version || '', s.grades.spatial?.band || '',
+      s.grades.spatial?.percentile.toFixed(4) || '', s.grades.spatial?.n || '',
+      B?.summary?.exam_version || '', s.grades.mct?.band || '',
+      s.grades.mct?.percentile.toFixed(4) || '', s.grades.mct?.n || '',
+      SpatialGrades.profiles[s.grades.mct?.band] || '', B ? SpatialGrades.meanItemSeconds(B) ?? '' : ''
+    ]);
+  });
+  return rows;
+}
+
+function trialRows(){
+  var head = ['姓名','学院','班级','学号','会话ID','部分','题号','题目ID','作答','正确答案','对错','反应时ms','是否改过','改过次数','首次作答','离开页面次数'];
+  var rows = [head];
+  filtered.forEach(function(s){
+    ['spatial','mct'].forEach(function(bk){
+      var p = s.parts[bk];
+      if(!p || !Array.isArray(p.trials)) return;
+      p.trials.forEach(function(t){
+        rows.push([
+          s.name, s.college || '未分类', s.cls, s.no, s.sid,
+          bk === 'spatial' ? '空间推理' : 'MCT',
+          t.no, t.item_id || '',
+          t.response || '', t.answer || '',
+          t.correct === true ? '对' : (t.correct === false ? '错' : '未计分'),
+          t.rt_ms != null ? Math.round(t.rt_ms) : '',
+          t.revised ? '是' : '否', t.n_revisions || 0,
+          t.first_response || '', t.focus_lost || 0
+        ]);
+      });
+    });
+  });
+  return rows;
+}
+
+function exportXlsx(rows, sheet, file){
+  if(window.XLSX){
+    SpatialBoardData.exportXlsx(rows, sheet, file);
+    return;
+  }
+  /* CDN 没加载出来就退成 CSV —— 不静默失败 */
+  download(file + '.csv', csvBlob(rows));
+  alertBox('Excel 组件没能从 CDN 加载，已改为导出 CSV（可直接用 Excel 打开）。');
+}
+
+/* ---------------- 错题分析（班级层面） ----------------
+   目的：不只回答「某学生错了哪题」，还要回答「全班错在哪」——
+   按题错误率排行、按构念找短板、点开一行看错在这题的学生。
+   数据全部来自 results.trials 逐题记录，版本筛选按 summary.exam_version。 */
+var ANA = null;
+
+function anaVerOK(ver){
+  var mode = $('#anaVer').value;
+  var cur = (ver === 'mrt-2.0' || ver === 'mct-2.0');
+  if(mode === 'cur') return cur;
+  if(mode === 'old') return !cur;
+  return true;
+}
+
+function buildAnalysis(){
+  var pmode = $('#anaPart').value;
+  var cmode = $('#anaCollege').value;
+  var byItem = {}, subs = {}, sids = {}, nTrials = 0;
+  ROWS.forEach(function(r){
+    var ver = (r.summary && r.summary.exam_version) || '—';
+    if(!anaVerOK(ver)) return;
+    if(pmode !== 'all' && r.part !== pmode) return;
+    if(cmode !== 'all' && collegeOf(r.class_name) !== cmode) return;
+    if(!Array.isArray(r.trials)) return;
+    sids[r.session_id] = 1;
+    r.trials.forEach(function(t){
+      if(!t || !t.item_id) return;
+      var key = r.part + '|' + t.item_id;
+      var e = byItem[key];
+      if(!e) e = byItem[key] = { part:r.part, id:t.item_id, no:t.no,
+        n:0, wrong:0, rtWrong:[], wrongOpts:{}, students:[], ver:ver };
+      e.n++; nTrials++;
+      if(t.correct === false){
+        e.wrong++;
+        if(t.rt_ms != null) e.rtWrong.push(Number(t.rt_ms));
+        var o = t.response || '（未选）';
+        e.wrongOpts[o] = (e.wrongOpts[o] || 0) + 1;
+        e.students.push({ name:r.name, college:collegeOf(r.class_name), cls:r.class_name, no:r.student_no,
+                          resp:o, answer:t.answer, rt:t.rt_ms, sid:r.session_id });
+      }
+      if(r.part === 'spatial'){
+        var it = itemOf('spatial', t.item_id, t.no);
+        var sk = (it && it.sub_name) || '未分类';
+        if(!subs[sk]) subs[sk] = { n:0, wrong:0 };
+        subs[sk].n++;
+        if(t.correct === false) subs[sk].wrong++;
+      }
+    });
+  });
+  var list = Object.keys(byItem).map(function(k){ return byItem[k]; })
+    .filter(function(e){ return e.n >= 2 && e.wrong > 0; })   // 至少 2 人作答且有人错，避免小样本噪声
+    .sort(function(a,b){ return (b.wrong/b.n - a.wrong/a.n) || (b.wrong - a.wrong) || (a.id < b.id ? -1 : 1); });
+  ANA = { list:list, subs:subs, sessions:Object.keys(sids).length, nTrials:nTrials };
+  renderAnalysis();
+}
+
+function anaQCell(e){
+  var it = itemOf(e.part, e.id, e.no);
+  if(!it) return '<span class="mut">（题库无此题）</span>';
+  var txt = qText(e.part, e.id, e.no);
+  var srcs = stemImgs(e.part, e.id, e.no);
+  var out = txt ? esc(txt.slice(0, 70)) + (txt.length > 70 ? '…' : '')
+                : '<span class="mut">（图形题）</span>';
+  if(srcs.length) out += '<img loading="lazy" src="' + esc(srcs[0]) + '" alt="题目图">';
+  return out;
+}
+
+function renderAnalysis(){
+  if(!ANA) return;
+  var L = ANA.list;
+  $('#anaCount').textContent = ANA.sessions + ' 个会话 · ' + ANA.nTrials + ' 条作答 · ' + L.length + ' 道有人错的题';
+  $('#anaLead').innerHTML = '按题统计全班错误率，找出<b>共性短板</b>；'
+    + '点击一行展开错在该题的学生。默认只看现行版（mrt-2.0 / mct-2.0），'
+    + '切换「全部版本」可回顾 10 月以来的历史数据。';
+
+  /* 构念卡：三项子构念 + 总体 */
+  var totN = 0, totW = 0, cards = '';
+  Object.keys(ANA.subs).forEach(function(k){
+    var s = ANA.subs[k]; totN += s.n; totW += s.wrong;
+    cards += '<div class="subcard"><div class="k">' + esc(k) + '</div>'
+      + '<div class="v">' + (s.n ? (s.wrong/s.n*100).toFixed(1) : '—') + '<small>% 错误率</small></div>'
+      + '<div class="k">' + s.wrong + ' / ' + s.n + ' 次作答</div></div>';
+  });
+  if(L.length){
+    var allN = 0, allW = 0;
+    L.forEach(function(e){ allN += e.n; allW += e.wrong; });
+    cards = '<div class="subcard"><div class="k">全部有错题</div><div class="v">'
+      + (allN ? (allW/allN*100).toFixed(1) : '—') + '<small>% 错误率</small></div>'
+      + '<div class="k">' + allW + ' / ' + allN + ' 次作答</div></div>' + cards;
+  }
+  $('#anaSubs').innerHTML = cards || '<div class="empty">该筛选下没有数据。</div>';
+
+  if(!L.length){
+    $('#anaRank').innerHTML = '<tr><td class="empty" style="padding:18px">该筛选下没有可分析的错题（或每题作答人数不足 2）。</td></tr>';
+    return;
+  }
+  var h = '<thead><tr><th>原题号</th><th>部分 / 构念</th><th>题面</th>'
+        + '<th class="num">错 / 作答</th><th>错误率</th><th>最常错选</th>'
+        + '<th class="num">错题平均用时</th></tr></thead><tbody>';
+  L.forEach(function(e, i){
+    var it = itemOf(e.part, e.id, e.no);
+    var pct = e.wrong/e.n*100;
+    var topOpt = Object.keys(e.wrongOpts).sort(function(a,b){ return e.wrongOpts[b]-e.wrongOpts[a]; })[0] || '—';
+    var avgRt = e.rtWrong.length
+      ? Math.round(e.rtWrong.reduce(function(a,b){return a+b;},0)/e.rtWrong.length) : null;
+    h += '<tr data-aw="aw' + i + '">'
+      + '<td class="mono">' + e.no + '</td>'
+      + '<td>' + (e.part === 'spatial' ? '空间推理' : 'MCT')
+        + (it && it.sub_name ? '<br><span class="mut">' + esc(it.sub_name) + '</span>' : '') + '</td>'
+      + '<td class="qt">' + anaQCell(e) + '</td>'
+      + '<td class="num">' + e.wrong + ' / ' + e.n + '</td>'
+      + '<td><span class="pct">' + pct.toFixed(1) + '%</span>'
+        + '<div class="meter"><i style="width:' + Math.min(100,pct) + '%"></i></div></td>'
+      + '<td class="mono">' + esc(topOpt) + '</td>'
+      + '<td class="num">' + (avgRt == null ? '—' : fmtMs(avgRt)) + '</td></tr>';
+    h += '<tr class="hide" id="aw' + i + '"><td colspan="7" class="whoWrong">'
+      + '<b>错在这道题的 ' + e.students.length + ' 人：</b><br>';
+    e.students.forEach(function(s){
+      h += '<span class="tag mut">' + esc(s.name || '—') + '</span>'
+        + esc(s.college || '未分类') + ' · ' + esc(s.cls || '') + ' ' + esc(s.no || '')
+        + '　选 ' + esc(s.resp) + ' / 正确 ' + esc(s.answer || '—')
+        + '　' + (s.rt != null ? fmtMs(Number(s.rt)) : '—') + '<br>';
+    });
+    h += '</td></tr>';
+  });
+  $('#anaRank').innerHTML = h + '</tbody>';
+  Array.prototype.forEach.call($('#anaRank').querySelectorAll('tr[data-aw]'), function(tr){
+    tr.addEventListener('click', function(){
+      var r = document.getElementById(tr.getAttribute('data-aw'));
+      if(r) r.classList.toggle('hide');
+    });
+  });
+}
+
+function anaRows(){
+  var head = ['部分','原题号','题目ID','构念','题面','作答人数','错的人数','错误率%','最常错选','错题平均反应时ms','版本','错在这题的学生'];
+  var rows = [head];
+  (ANA ? ANA.list : []).forEach(function(e){
+    var it = itemOf(e.part, e.id, e.no);
+    var topOpt = Object.keys(e.wrongOpts).sort(function(a,b){ return e.wrongOpts[b]-e.wrongOpts[a]; })[0] || '';
+    var avgRt = e.rtWrong.length
+      ? Math.round(e.rtWrong.reduce(function(a,b){return a+b;},0)/e.rtWrong.length) : '';
+    rows.push([
+      e.part === 'spatial' ? '空间推理' : 'MCT', e.no, e.id,
+      (it && it.sub_name) || '', qText(e.part, e.id, e.no),
+      e.n, e.wrong, (e.wrong/e.n*100).toFixed(1), topOpt, avgRt, e.ver,
+      e.students.map(function(s){ return (s.name||'') + '[' + (s.college||'未分类') + '](' + (s.no||'') + ')'; }).join('；')
+    ]);
+  });
+  return rows;
+}
+
+/* ---------------- 启动 ---------------- */
+function boot(){
+  if(CLOUD_CFG.hostedUrl){
+    $('#hostedBoard').href = CLOUD_CFG.hostedUrl;
+    $('#hostedBoard').classList.remove('hide');
+  }
+  if(!CLOUD_CFG.endpoint || !CLOUD_CFG.publishableKey){
+    show('login');
+    $('#sendBtn').disabled = true;
+    $('#loginBtn').disabled = true;
+    setMsg($('#loginMsg'), '尚未配置 WorkBuddy 成绩服务，请联系项目管理员。', 'err');
+    return;
+  }
+  if(!window.WorkBuddyCloud){
+    show('login');
+    setMsg($('#loginMsg'), '云端组件未能从 CDN 载入，请检查网络后刷新页面。', 'err');
+    return;
+  }
+  afterLogin();
+}
+
+$('#sendBtn').addEventListener('click', sendCode);
+$('#loginBtn').addEventListener('click', doLogin);
+$('#phone').addEventListener('input', function(){ setMsg($('#loginMsg'), ''); });
+$('#code').addEventListener('keydown', function(e){ if(e.key === 'Enter') doLogin(); });
+$('#outBtn').addEventListener('click', signOut);
+$('#outBtn2').addEventListener('click', signOut);
+$('#recheckBtn').addEventListener('click', afterLogin);
+$('#reloadBtn').addEventListener('click', loadAll);
+$('#copyUidBtn').addEventListener('click', function(){
+  var t = $('#myUid').textContent;
+  var done = function(){ $('#copyUidBtn').textContent = '已复制 ✓'; setTimeout(function(){ $('#copyUidBtn').textContent = '复制账号 ID'; }, 1500); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, done);
+  else {
+    var r = document.createRange(); r.selectNodeContents($('#myUid'));
+    var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    try{ document.execCommand('copy'); }catch(e){}
+    done();
+  }
+});
+$('#q').addEventListener('input', renderRows);
+$('#onlyFilter').addEventListener('change', renderRows);
+$('#collegeFilter').addEventListener('change', renderRows);
+function updateGradeFilterLabels(){
+  const isMct = $('#gradePart').value === 'mct';
+  for(const option of $('#gradeFilter').options){
+    const profile = SpatialGrades.profiles[option.value];
+    if(profile) option.textContent = isMct ? option.value + ' 档 · ' + profile : option.value;
+  }
+}
+updateGradeFilterLabels();
+$('#gradePart').addEventListener('change', function(){ updateGradeFilterLabels(); renderRows(); });
+$('#gradeFilter').addEventListener('change', renderRows);
+if(window.self !== window.top) $('#backToQuiz').classList.add('hide');
+$('#expSumCsv').addEventListener('click', function(){ download('成绩总表-' + stamp() + '.csv', csvBlob(summaryRows())); });
+$('#expTrlCsv').addEventListener('click', function(){ download('逐题明细-' + stamp() + '.csv', csvBlob(trialRows())); });
+$('#expSumXlsx').addEventListener('click', function(){ exportXlsx(summaryRows(), '成绩总表', '成绩总表-' + stamp()); });
+/* 分析弹窗的学院下拉：每次打开都从当前数据重建，选项与总表一致 */
+function fillAnalysisCollege(){
+  var sel = $('#anaCollege');
+  var cur = sel.value || 'all';
+  var seen = {};
+  ROWS.forEach(function(r){ seen[collegeOf(r.class_name)] = 1; });
+  var names = Object.keys(seen).sort(function(a,b){ return a.localeCompare(b,'zh-Hans-CN'); });
+  var h = '<option value="all">全部学院</option>';
+  names.forEach(function(n){ h += '<option value="' + esc(n) + '">' + esc(n) + '</option>'; });
+  sel.innerHTML = h;
+  sel.value = (cur === 'all' || seen[cur]) ? cur : 'all';
+}
+
+$('#anaBtn').addEventListener('click', function(){
+  $('#anaModal').classList.remove('hide');
+  fillAnalysisCollege();
+  buildAnalysis();
+});
+$('#anaClose').addEventListener('click', function(){ $('#anaModal').classList.add('hide'); });
+$('#anaModal').addEventListener('click', function(e){
+  if(e.target === this) this.classList.add('hide');      // 点遮罩关闭
+});
+$('#anaVer').addEventListener('change', buildAnalysis);
+$('#anaPart').addEventListener('change', buildAnalysis);
+$('#anaCollege').addEventListener('change', buildAnalysis);
+$('#anaExport').addEventListener('click', function(){
+  download('错题分析-' + stamp() + '.csv', csvBlob(anaRows()));
+});
+/* 题目图点击放大：事件委托，明细表 / 分析表 / 弹层里所有带 data-zoom 的图都生效 */
+document.addEventListener('click', function(e){
+  var im = e.target.closest && e.target.closest('img[data-zoom]');
+  if(!im) return;
+  $('#zoomImg').src = im.getAttribute('data-zoom');
+  $('#zoom').classList.remove('hide');
+});
+$('#zoom').addEventListener('click', function(){ this.classList.add('hide'); });
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){ $('#zoom').classList.add('hide'); $('#anaModal').classList.add('hide'); }
+});
+
+$('#foot').innerHTML = '数据来自云端 <code class="mono">results</code> 表（每个会话两部分各一行，这里已按会话号合并）。'
+  + '「效率分」是同时反映正确率与速度的综合分，满分 100。'
+  + '学生端无法读取任何成绩数据 —— 读取权限由数据库白名单控制，不由这个页面控制。';
+
+if(window.WorkBuddyCloud) boot();
+else window.addEventListener('load', boot);
+</script>
+</body>
+</html>

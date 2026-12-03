@@ -1,0 +1,28 @@
+.question-manager-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 18px 0; }
+.question-import-status { padding: 14px 18px; border-radius: 12px; background: var(--surface-honey); white-space: pre-wrap; line-height: 1.7; }
+.question-import-status.error, .question-editor-error { color: var(--danger); }
+.question-edit-button { margin-top: 16px; }
+.question-editor-dialog { width: min(780px, calc(100vw - 28px)); max-height: calc(100vh - 36px); padding: 26px; border: 1px solid var(--line); border-radius: 22px; background: var(--bg); color: var(--text); box-shadow: 0 24px 80px #493b3640; }
+.question-editor-dialog::backdrop { background: #30251eb3; backdrop-filter: blur(3px); }
+.question-editor-dialog form { display: grid; gap: 18px; }
+.question-editor-dialog label { display: grid; gap: 8px; font-size: 16px; }
+.question-editor-dialog [hidden] { display: none !important; }
+.question-editor-dialog .auth-input { margin: 0; width: 100%; min-width: 0; box-sizing: border-box; background: #fff9ed; }
+.question-editor-dialog textarea { resize: vertical; line-height: 1.6; }
+.question-editor-heading, .question-editor-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.question-editor-heading h3 { margin: 0 0 6px; font-size: 26px; }
+.question-editor-heading p, .question-editor-footer p { margin: 0; line-height: 1.6; }
+.question-editor-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px; }
+.question-editor-dialog fieldset { border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin: 0; }
+.question-editor-options { display: grid; gap: 10px; }
+.question-editor-options label { grid-template-columns: 24px 1fr; align-items: center; }
+.question-editor-image { display: grid; gap: 12px; }
+.question-editor-image img { max-width: 100%; max-height: 260px; object-fit: contain; justify-self: start; border-radius: 10px; }
+.question-editor-error { margin: 0; line-height: 1.7; }
+.question-editor-footer { border-top: 1px solid var(--line); padding-top: 16px; }
+.question-editor-footer button { flex-shrink: 0; }
+@media (max-width: 640px) {
+    .question-editor-dialog { padding: 18px; }
+    .question-editor-grid { grid-template-columns: 1fr; }
+    .question-editor-footer { flex-direction: column; align-items: stretch; }
+}

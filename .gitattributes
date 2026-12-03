@@ -1,0 +1,5 @@
+# Preserve the exact bytes checked by drawing_engine/source-hashes.json.
+TEST3.16/config.ini -text
+TEST3.16/main.cpp -text
+TEST3.16/inc/library.hpp -text
+TEST3.16/src/library.cpp -text

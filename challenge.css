@@ -1,0 +1,19 @@
+.remediation-dialog { width: min(680px, calc(100vw - 28px)); max-height: calc(100dvh - 36px); margin: auto; padding: 28px; overflow-y: auto; border: 1px solid var(--line); border-radius: 22px; background: #fffaf1; color: var(--text); box-shadow: 0 24px 80px #493b3640; }
+.remediation-dialog::backdrop { background: #30251e99; backdrop-filter: blur(3px); }
+.remediation-dialog h2 { margin: 5px 0 10px; font-size: 27px; }
+.remediation-status { color: var(--brand-deep); font-size: 16px; }
+.remediation-knowledge { padding: 16px 18px; margin: 18px 0; border-radius: 14px; background: var(--surface-sage); }
+.remediation-knowledge strong { display: block; margin-bottom: 7px; font-size: 19px; color: var(--success); }
+.remediation-knowledge p { font-size: 17px; line-height: 1.8; white-space: pre-wrap; }
+.remediation-question { font-size: 21px; line-height: 1.8; white-space: pre-wrap; margin: 18px 0; }
+.remediation-options { display: grid; gap: 11px; }
+.remediation-option { display: flex; align-items: flex-start; gap: 12px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 11px; background: #fff; cursor: pointer; font-size: 18px; line-height: 1.7; }
+.remediation-option input { flex: 0 0 auto; width: 19px; height: 19px; margin-top: 6px; }
+.remediation-option:has(input:checked) { background: var(--surface-honey); border-color: var(--brand); }
+.remediation-option span { min-width: 0; overflow-wrap: anywhere; }
+.remediation-feedback { min-height: 28px; margin: 16px 0; font-size: 17px; line-height: 1.7; }
+.remediation-feedback.wrong { color: var(--danger); }
+.remediation-feedback.correct { color: var(--success); }
+.remediation-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 17px; }
+.remediation-dialog .btn { font-size: 18px; min-height: 45px; }
+@media (max-width: 540px) { .remediation-dialog { padding: 20px; } .remediation-dialog h2 { font-size: 24px; } .remediation-actions .btn { width: 100%; } }

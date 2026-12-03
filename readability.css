@@ -1,0 +1,86 @@
+/* Readable type sizes across the current theme and feature stylesheets. */
+:root {
+    --type-body: 18px;
+    --type-secondary: 16px;
+    --type-caption: 15px;
+    --type-control: 18px;
+}
+
+body { font-size: var(--type-body); }
+button, input, select, textarea { font-size: var(--type-control); }
+.btn, .nav-btn, .auth-input, .admin-question-tools .auth-input { font-size: var(--type-control); }
+.btn { min-height: 44px; }
+.btn-small, .mini-input { font-size: var(--type-secondary); }
+.nav-btn { min-height: 48px; line-height: 1.5; }
+.page-hint, .chapter-tip, .pagination-info, .pagination-gap, .pagination-size,
+.score-chip, .user-chip, .progress-pill, .learning-badge,
+.learning-choice small, .task-question-row small, .message small,
+.assignment-form label, #questionAskPanel label, #discussionDetail label,
+.assignment-feedback-images a, .sidebar-note, .brand-block p,
+.student-table, .review-score, .review-meta, .review-card-head span,
+.review-queue-item span, .review-image figcaption, .drawing-tip,
+.drawing-test-hint, .drawing-file-name, .drawing-attempt-links,
+.drawing-quality-check, .drawing-quality-check small,
+.admin-question-head, .admin-question-meta, .chapter-video-status,
+.chapter-start-panel p, .game-hero p, .role-command-hero p,
+.role-stat span, .role-stat small, .mission-copy p, .map-node small,
+.game-badge small, .todo-item span { font-size: var(--type-secondary); }
+
+.top-bar h2 { font-size: 29px; }
+.brand-block h1, .panel-head h3, .learning-card h3, .panel-card h3,
+.chapter-panel h3, .question-top h3 { font-size: 25px; }
+.learning-card h4, .panel-card h4, .chapter-start-panel h4,
+.admin-question-card h4, .drawing-workspace h4 { font-size: 22px; }
+.chapter-btn { font-size: 18px; line-height: 1.6; }
+.chapter-btn .lock, .chapter-start-kicker, .chapter-video-kicker,
+.game-kicker, .game-label, .role-kicker, .brand-route { font-size: var(--type-caption); }
+.chapter-btn { align-items: flex-start; }
+.question-text { font-size: 23px; line-height: 1.8; }
+.option { font-size: 20px; line-height: 1.7; }
+.analysis-box, .feedback, .learning-copy, .admin-question-card ol { font-size: 18px; line-height: 1.8; }
+.student-table th, .student-table td { font-size: 16px; line-height: 1.65; }
+.drawing-number-bar, .drawing-attempt-head strong { font-size: 18px; }
+.review-event-list { font-size: var(--type-secondary); }
+
+.chapter-knowledge-details summary strong { font-size: 20px; }
+.chapter-knowledge-details summary small, .chapter-knowledge-toggle,
+.chapter-knowledge-advice, .chapter-knowledge-resources,
+.chapter-knowledge-pending { font-size: var(--type-secondary); }
+.chapter-knowledge h4 { font-size: 19px; }
+.chapter-knowledge li { font-size: 18px; }
+.chapter-video-copy .chapter-video-chapter { font-size: 20px; }
+.chapter-video-copy p { font-size: 18px; }
+
+.quiz-dialog-head h2, .question-editor-heading h3 { font-size: 29px; }
+.quiz-question h3, .quiz-result-summary h3 { font-size: 22px; }
+.quiz-result-card h4 { font-size: 20px; }
+.quiz-kicker, .quiz-progress, .quiz-type, .quiz-result-card-head,
+.quiz-review-options, .quiz-clock::before { font-size: var(--type-secondary); }
+.quiz-number { font-size: 18px; min-width: 42px; min-height: 42px; }
+.question-editor-dialog label { font-size: 18px; }
+
+.auth-masthead .auth-brand-mark strong { font-size: 15px; }
+.auth-masthead .auth-brand-mark small, .auth-masthead-note,
+.auth-eyebrow, .auth-step-number { font-size: var(--type-caption); }
+.auth-studio .auth-intro { font-size: 18px; line-height: 1.8; }
+.auth-drawing figcaption, .auth-learning-strip small,
+.auth-card-topline, .auth-side-note, .auth-studio-footer { font-size: 14px; }
+.auth-learning-strip strong { font-size: 18px; }
+.auth-studio .auth-card h2 { font-size: 32px; }
+.auth-studio .auth-card .auth-subtitle, .auth-field-label { font-size: 17px; }
+.auth-studio .auth-card .auth-input { font-size: 19px; min-height: 52px; }
+.auth-studio .auth-actions .btn { font-size: 18px; min-height: 50px; }
+.auth-studio .auth-actions .btn-light { font-size: 17px; }
+.auth-card-footer { font-size: 15px; }
+.auth-card-column { max-width: 450px; }
+
+@media (max-width: 720px) {
+    .top-bar { flex-wrap: wrap; gap: 14px; }
+    .top-actions { flex-wrap: wrap; }
+    .question-top { flex-wrap: wrap; }
+    .chapter-knowledge-details > summary { flex-wrap: wrap; }
+    .chapter-knowledge-details > summary > span:nth-child(2) { flex: 1; min-width: 160px; }
+    .auth-studio .auth-card h2 { font-size: 29px; }
+    .auth-studio .auth-intro { font-size: 16px; }
+    .auth-side-note, .auth-studio-footer { overflow-wrap: anywhere; }
+}

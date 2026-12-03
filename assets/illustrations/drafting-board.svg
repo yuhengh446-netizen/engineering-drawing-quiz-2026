@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440" fill="none">
+  <defs>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M22 0H0V22" stroke="#62796F" stroke-opacity=".10" stroke-width=".7"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0L8 4L0 8Z" fill="#B76546"/>
+    </marker>
+    <style>
+      .edge{stroke:#456459;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+      .guide{stroke:#91A79B;stroke-width:1;stroke-dasharray:7 5}
+      .dim{stroke:#B76546;stroke-width:1;marker-start:url(#arrow);marker-end:url(#arrow)}
+      .extension{stroke:#B76546;stroke-width:.8;opacity:.7}
+      .label{fill:#64786E;font:11px 'Segoe UI',sans-serif;letter-spacing:2px}
+      .number{fill:#A45A3F;font:12px 'Segoe UI',sans-serif}
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="438" rx="16" fill="#F9FAF1" stroke="#CFD8C6"/>
+  <rect x="17" y="17" width="726" height="406" rx="8" fill="url(#grid)"/>
+  <path d="M30 56V31H55M705 31H730V56M30 385V410H55M705 410H730V385" stroke="#93A895" stroke-width="1.2"/>
+  <circle cx="42" cy="43" r="3" fill="#BF7652"/>
+  <text x="56" y="47" class="label">FORM / PROJECTION</text>
+  <text x="623" y="47" class="label">SHEET 01</text>
+
+  <!-- Axonometric view of a stepped block. -->
+  <g transform="translate(13 4)">
+    <path d="M141 279L314 179L314 159L141 259Z" fill="#BED0B8" class="edge"/>
+    <path d="M141 259L314 159L287 143L114 243Z" fill="#F0F1DA" class="edge"/>
+    <path d="M114 243L287 143V43L114 143Z" fill="#CBDBC3" class="edge"/>
+    <path d="M114 143L287 43L262 29L89 129Z" fill="#E7EED7" class="edge"/>
+    <!-- One continuous coplanar end face, with no seam between the two blocks. -->
+    <path d="M89 129L114 143V243L141 259V279L89 249Z" fill="#A7BEAA" class="edge"/>
+    <path d="M141 279L314 179L262 149" class="guide"/>
+    <path d="M262 149V29M89 249L262 149" class="guide"/>
+    <path d="M141 287V316M314 187V216" class="extension"/>
+    <path d="M144 306L311 209" class="dim"/>
+    <rect x="216" y="247" width="25" height="19" rx="3" fill="#F9FAF1" transform="rotate(-30 216 247)"/>
+    <text x="228" y="253" class="number" transform="rotate(-30 228 253)">80</text>
+    <path d="M80 126H54M80 247H54" class="extension"/>
+    <path d="M61 130V245" class="dim"/>
+    <rect x="52" y="177" width="18" height="23" fill="#F9FAF1"/>
+    <text x="55" y="194" class="number" transform="rotate(-90 55 194)">48</text>
+    <path d="M89 256L80 272M141 286L132 302" class="extension"/>
+    <path d="M85 269L135 298" class="dim"/>
+    <text x="97" y="293" class="number" transform="rotate(30 97 293)">24</text>
+    <circle cx="322" cy="155" r="20" stroke="#B76546" stroke-dasharray="3 4"/>
+    <path d="M338 143L360 121H392" stroke="#B76546" stroke-width="1"/>
+    <text x="363" y="114" class="number">8</text>
+    <text x="141" y="355" class="label">ISOMETRIC VIEW</text>
+  </g>
+
+  <!-- First-angle projection: front, left-side and top views. -->
+  <path d="M444 135H608V237H444Z" fill="#EAF0DF" class="edge"/>
+  <path d="M444 220H608" class="edge"/>
+  <path d="M444 135V326M608 135V326M608 135H702M608 237H702" class="guide"/>
+  <path d="M650 135H666V220H699V237H650Z" fill="#D3E0CD" class="edge"/>
+  <path d="M444 276H608V326H444Z" fill="#EAF0DF" class="edge"/>
+  <path d="M444 292H608" class="edge"/>
+  <path d="M439 135V104M613 135V104" class="extension"/>
+  <path d="M446 111H606" class="dim"/>
+  <rect x="514" y="102" width="25" height="18" fill="#F9FAF1"/>
+  <text x="519" y="115" class="number">80</text>
+  <path d="M705 135H724M705 237H724" class="extension"/>
+  <path d="M719 138V234" class="dim"/>
+  <rect x="711" y="174" width="17" height="24" fill="#F9FAF1"/>
+  <text x="720" y="194" class="number" transform="rotate(-90 720 194)">48</text>
+  <path d="M621 260L670 309M650 243V313M699 243V337M614 276H653M614 326H702" class="guide"/>
+  <path d="M643 269L674 300" stroke="#B76546" stroke-width="1"/>
+  <text x="674" y="299" class="number">45°</text>
+  <text x="487" y="88" class="label">FRONT</text>
+  <text x="659" y="119" class="label">LEFT</text>
+  <text x="514" y="354" class="label">TOP</text>
+  <path d="M392 76V364" stroke="#D1D9C6" stroke-dasharray="2 7"/>
+  <path d="M42 378H718" stroke="#C5D0BC"/>
+  <text x="45" y="399" class="label">MECH QUEST / DRAWING STUDIO</text>
+  <path d="M507 379V410M610 379V410" stroke="#C5D0BC"/>
+  <text x="526" y="399" class="label">UNIT: mm</text>
+  <text x="628" y="399" class="label">PRACTICE</text>
+</svg>

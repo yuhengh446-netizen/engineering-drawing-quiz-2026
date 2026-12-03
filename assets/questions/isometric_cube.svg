@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420">
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="40" y="50" font-size="24" fill="#0f172a" font-family="Arial">Isometric Cube</text>
+<polygon points="360,120 520,200 360,280 200,200" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4"/>
+<polygon points="360,120 520,200 520,360 360,280" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="4"/>
+<polygon points="360,120 200,200 200,360 360,280" fill="#93c5fd" stroke="#1d4ed8" stroke-width="4"/>
+<line x1="360" y1="120" x2="360" y2="35" stroke="#0f172a" stroke-width="3"/>
+<line x1="360" y1="120" x2="255" y2="70" stroke="#0f172a" stroke-width="3"/>
+<line x1="360" y1="120" x2="465" y2="70" stroke="#0f172a" stroke-width="3"/>
+<text x="345" y="25" font-size="20" fill="#0f172a" font-family="Arial">Z</text>
+<text x="225" y="70" font-size="20" fill="#0f172a" font-family="Arial">X</text>
+<text x="475" y="70" font-size="20" fill="#0f172a" font-family="Arial">Y</text>
+</svg>

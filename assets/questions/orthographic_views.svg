@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420">
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="40" y="50" font-size="24" fill="#0f172a" font-family="Arial">Three Views Alignment</text>
+<rect x="140" y="110" width="240" height="160" fill="#fff" stroke="#0f766e" stroke-width="4"/>
+<line x1="140" y1="190" x2="380" y2="190" stroke="#0f766e" stroke-width="3"/>
+<text x="200" y="100" font-size="20" fill="#0f766e" font-family="Arial">Front</text>
+<rect x="140" y="290" width="240" height="80" fill="#fff" stroke="#1d4ed8" stroke-width="4"/>
+<text x="220" y="410" font-size="20" fill="#1d4ed8" font-family="Arial">Top</text>
+<rect x="410" y="110" width="110" height="160" fill="#fff" stroke="#9333ea" stroke-width="4"/>
+<text x="425" y="100" font-size="20" fill="#9333ea" font-family="Arial">Left</text>
+<line x1="380" y1="110" x2="410" y2="110" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 6"/>
+<line x1="380" y1="270" x2="410" y2="270" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 6"/>
+</svg>

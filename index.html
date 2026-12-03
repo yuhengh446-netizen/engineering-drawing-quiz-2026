@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工程图学 · 图纸闯关大冒险</title>
+    <link rel="preload" href="assets/fonts/ZCOOLKuaiLe-Regular.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="style.css?v=20261202-final-grades">
+    <link rel="stylesheet" href="theme.css?v=20261026-1">
+    <link rel="stylesheet" href="question-editor.css?v=20261001-1">
+    <link rel="stylesheet" href="chapter-knowledge.css?v=20261001-1">
+    <link rel="stylesheet" href="chapter-quiz.css?v=20261001-1">
+    <link rel="stylesheet" href="readability.css?v=20261026-1">
+    <link rel="stylesheet" href="challenge.css?v=20261026-2">
+</head>
+<body>
+    <div id="loginContainer" class="auth-shell auth-studio">
+        <div class="auth-layout">
+            <header class="auth-masthead">
+                <div class="auth-brand-mark"><span aria-hidden="true">⌬</span><div><strong>MECH QUEST</strong><small>工程图学 · 闯关大冒险</small></div></div>
+                <span class="auth-masthead-note">从一条线，读懂一个世界</span>
+            </header>
+            <div class="auth-workspace">
+                <section class="auth-showcase" aria-labelledby="loginWelcomeTitle">
+                    <div class="auth-eyebrow"><span></span> 工程图学 · 学习工坊</div>
+                    <h1 id="loginWelcomeTitle">让空间想象，<br>落在每一条<span>线</span>上。</h1>
+                    <p class="auth-intro">从三视图到组合体，从读懂图纸到动手表达。<br>把每一次练习，变成看得见的进步。</p>
+                    <figure class="auth-drawing">
+                        <img src="assets/illustrations/drafting-board.svg?v=20261026-1" width="760" height="440" alt="台阶零件的轴测图、主视图、左视图与俯视图，包含投影辅助线和尺寸标注">
+                        <figcaption><span>01 / 三视图与空间表达</span><span>长对正 · 高平齐 · 宽相等</span></figcaption>
+                    </figure>
+                    <div class="auth-learning-strip" aria-label="学习内容">
+                        <div><span class="auth-step-number">01</span><p><strong>读懂图纸</strong><small>知识卡与视频讲解</small></p></div>
+                        <div><span class="auth-step-number">02</span><p><strong>动手练习</strong><small>章节闯关与绘图作业</small></p></div>
+                        <div><span class="auth-step-number">03</span><p><strong>逐步进阶</strong><small>批改反馈与针对订正</small></p></div>
+                    </div>
+                </section>
+                <div class="auth-card-column">
+                    <div class="auth-card">
+                        <div class="auth-card-topline"><span>欢迎回到学习工坊</span><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M5 30V6L29 30H5Z" stroke="currentColor" stroke-width="1.5"/><path d="M11 24V19L16 24H11ZM9 10L12 13M13 14L16 17M17 18L20 21M21 22L24 25" stroke="currentColor" stroke-width="1.2"/></svg></div>
+                        <h2>登录学习空间</h2>
+                        <p class="auth-subtitle">继续你的工程图学学习之旅</p>
+                        <label class="auth-field-label" for="loginUsername">用户名</label>
+                        <input type="text" id="loginUsername" placeholder="请输入用户名" class="auth-input" autocomplete="username" autocapitalize="none" spellcheck="false">
+                        <label class="auth-field-label" for="loginPassword">密码</label>
+                        <input type="password" id="loginPassword" placeholder="请输入密码" class="auth-input" autocomplete="current-password">
+                        <div class="auth-actions">
+                            <button id="loginSubmitBtn" class="btn btn-primary">登录并出发 <span aria-hidden="true">↗</span></button>
+                            <button id="gotoRegisterBtn" class="btn btn-light">还没有账号？创建账号</button>
+                        </div>
+                        <div class="auth-card-footer"><span aria-hidden="true">✦</span> 学生练习 · 教师教学 · 一站完成</div>
+                    </div>
+                    <p class="auth-side-note"><span aria-hidden="true">＋</span> 认真画好每一条线，答案就在其中。</p>
+                </div>
+            </div>
+            <footer class="auth-studio-footer"><span>观察 · 投影 · 表达</span><span>MECHANICAL DRAWING / LEARNING STUDIO</span></footer>
+        </div>
+    </div>
+
+    <div id="registerContainer" class="auth-shell auth-studio" style="display: none;">
+        <div class="auth-layout">
+            <header class="auth-masthead">
+                <div class="auth-brand-mark"><span aria-hidden="true">⌬</span><div><strong>MECH QUEST</strong><small>工程图学 · 闯关大冒险</small></div></div>
+                <span class="auth-masthead-note">从一条线，读懂一个世界</span>
+            </header>
+            <div class="auth-workspace">
+                <section class="auth-showcase" aria-labelledby="registerWelcomeTitle">
+                    <div class="auth-eyebrow"><span></span> 工程图学 · 学习工坊</div>
+                    <h1 id="registerWelcomeTitle">你的制图旅程，<br>从<span>这里</span>开始。</h1>
+                    <p class="auth-intro">观察形体，理解投影，练习规范表达。<br>用一张张图纸，建立自己的空间思维。</p>
+                    <figure class="auth-drawing">
+                        <img src="assets/illustrations/drafting-board.svg?v=20261026-1" width="760" height="440" alt="台阶零件的轴测图与三视图，包含投影辅助线和尺寸标注">
+                        <figcaption><span>01 / 三视图与空间表达</span><span>长对正 · 高平齐 · 宽相等</span></figcaption>
+                    </figure>
+                    <div class="auth-learning-strip" aria-label="学习内容">
+                        <div><span class="auth-step-number">01</span><p><strong>读懂图纸</strong><small>知识卡与视频讲解</small></p></div>
+                        <div><span class="auth-step-number">02</span><p><strong>动手练习</strong><small>章节闯关与绘图作业</small></p></div>
+                        <div><span class="auth-step-number">03</span><p><strong>逐步进阶</strong><small>批改反馈与针对订正</small></p></div>
+                    </div>
+                </section>
+                <div class="auth-card-column">
+                    <div class="auth-card">
+                        <div class="auth-card-topline"><span>加入学习工坊</span><span class="auth-register-mark" aria-hidden="true">＋</span></div>
+                        <h2>创建学习账号</h2>
+                        <p class="auth-subtitle">选择身份，开启你的制图学习之旅</p>
+                        <label class="auth-field-label" for="regUsername">用户名</label>
+                        <input type="text" id="regUsername" placeholder="设置你的用户名" class="auth-input" autocomplete="username" autocapitalize="none" spellcheck="false">
+                        <label class="auth-field-label" for="regPassword">密码</label>
+                        <input type="password" id="regPassword" placeholder="设置密码（至少6位）" class="auth-input" autocomplete="new-password">
+                        <label class="auth-field-label" for="regRole">身份</label>
+                        <select id="regRole" class="auth-input auth-select">
+                            <option value="student">学生</option>
+                            <option value="teacher">老师</option>
+                        </select>
+                        <div class="auth-actions">
+                            <button id="registerSubmitBtn" class="btn btn-primary">创建并出发 <span aria-hidden="true">↗</span></button>
+                            <button id="backToLoginBtn" class="btn btn-light">已有账号？返回登录</button>
+                        </div>
+                        <div class="auth-card-footer"><span aria-hidden="true">✦</span> 每一次认真练习，都让你更进一步</div>
+                    </div>
+                    <p class="auth-side-note"><span aria-hidden="true">＋</span> 从基础出发，把想象变成表达。</p>
+                </div>
+            </div>
+            <footer class="auth-studio-footer"><span>观察 · 投影 · 表达</span><span>MECHANICAL DRAWING / LEARNING STUDIO</span></footer>
+        </div>
+    </div>
+
+    <div id="mainContent" class="app-shell" style="display: none;">
+        <aside class="app-sidebar">
+            <div class="brand-block">
+                <div class="brand-emblem">⌬</div>
+                <h1>工程图学</h1>
+                <p>图纸闯关大冒险</p>
+                <span class="brand-route">MECH QUEST · 学习航线</span>
+            </div>
+            <nav class="nav-list">
+                <button class="nav-btn" data-page="assignmentsPage" id="assignmentNav">我的作业</button>
+                <button class="nav-btn active" data-page="studyPage">闯关练习</button>
+                <button class="nav-btn" data-page="discussionPage">题目答疑</button>
+                <button class="nav-btn student-only" data-page="wrongPage">错题集</button>
+                <button class="nav-btn" data-page="rankingPage">积分榜</button>
+                <button class="nav-btn" data-page="profilePage">个人中心</button>
+                <button class="nav-btn teacher-only" data-page="teacherPage">学生管理</button>
+                <button class="nav-btn teacher-only" data-page="mctPage">MCT 成绩看板</button>
+                <button class="nav-btn admin-only" data-page="adminPage">题库管理</button>
+            </nav>
+            <div class="sidebar-note"><strong>航线提示</strong><br>完成任务，解锁章节；每一次订正都会留下进步轨迹。</div>
+        </aside>
+
+        <section class="app-main">
+            <header class="top-bar">
+                <div>
+                    <h2 id="pageTitle">闯关练习</h2>
+                    <p id="pageHint" class="page-hint">按章节完成练习并解锁下一章。</p>
+                </div>
+                <div class="top-actions">
+                    <div class="score-chip">积分：<strong id="score">0</strong></div>
+                    <span id="userInfo" class="user-chip"></span>
+                    <button id="logoutBtn" class="btn btn-light">退出</button>
+                </div>
+            </header>
+            <div id="noticeBar" class="notice-bar" style="display: none;"></div>
+
+            <div class="page-wrap">
+                <section id="studyPage" class="page active">
+                    <section id="studentTodoCard" class="learning-card student-todo-card" hidden aria-label="学习待办">
+                        <div class="panel-head"><div><h3>今日待办</h3><p class="page-hint">优先处理待订正和即将截止的作业。</p></div><button id="refreshTodoBtn" class="btn btn-light">刷新</button></div>
+                        <div id="studentTodoList" class="todo-list"></div>
+                    </section>
+                    <section id="gameDashboard" class="game-dashboard student-only" aria-label="学习冒险面板">
+                        <div class="game-hero">
+                            <div class="game-hero-copy"><span class="game-kicker">MECHANICAL QUEST · 学习冒险</span><h3>今天也向制图达人前进</h3><p>完成小任务、点亮章节、收集徽章，把每一次订正都变成升级经验。</p><div class="level-line"><span id="gameLevelName">制图新手 · Lv.1</span><strong id="gameXpText">0 / 100 XP</strong></div><div class="xp-track"><span id="gameXpBar"></span></div><div class="game-hero-actions"><button id="gameContinueBtn" class="btn btn-primary">继续闯关</button><button id="gameRefreshBtn" class="btn btn-light">刷新进度</button></div></div>
+                            <div class="game-orbit" aria-hidden="true"><div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div><div class="game-trophy">✦</div><span class="orbit-dot dot-one">✓</span><span class="orbit-dot dot-two">★</span><span class="orbit-dot dot-three">+</span></div>
+                        </div>
+                        <div class="game-dashboard-grid">
+                            <section class="game-panel mission-panel"><div class="game-panel-head"><div><span class="game-label">DAILY QUEST</span><h4>今日任务</h4></div><span id="gameStreak" class="streak-chip">🔥 0 天</span></div><div id="gameMissions" class="mission-list"><div class="empty-box">正在生成任务…</div></div></section>
+                            <section class="game-panel badge-panel"><div class="game-panel-head"><div><span class="game-label">ACHIEVEMENTS</span><h4>成就徽章</h4></div><span id="gameBadgeCount" class="game-count">0/6</span></div><div id="gameBadges" class="badge-grid"><div class="empty-box">正在加载徽章…</div></div></section>
+                        </div>
+                        <section class="game-panel chapter-map-panel"><div class="game-panel-head"><div><span class="game-label">ADVENTURE MAP</span><h4>章节冒险地图</h4></div><span class="page-hint">完成当前章节，解锁下一站</span></div><div id="gameChapterMap" class="game-chapter-map"><div class="empty-box">正在加载地图…</div></div></section>
+                    </section>
+                    <div class="study-layout">
+                        <aside class="chapter-panel">
+                            <h3>章节导航</h3>
+                            <div id="chapterList" class="chapter-list"></div>
+                            <p id="chapterAccessHint" class="chapter-tip">主线答对或补练通过后，才能继续下一关</p>
+                        </aside>
+
+                        <div class="question-panel">
+                            <div id="learningContextBar" class="learning-context" hidden></div>
+                            <div class="question-top">
+                                <h3 id="chapterTitle">正在加载章节...</h3>
+                                <span id="progress" class="progress-pill">第0/0题</span>
+                            </div>
+                            <section id="chapterKnowledge" class="chapter-knowledge" hidden aria-label="章节知识卡"></section>
+                            <section id="chapterVideo" class="chapter-video" hidden aria-labelledby="chapterVideoHeading">
+                                <div class="chapter-video-heading">
+                                    <div><span class="chapter-video-kicker">章节回顾</span><h4 id="chapterVideoHeading">教学视频</h4></div>
+                                    <span id="chapterVideoStatus" class="chapter-video-status">待更新</span>
+                                </div>
+                                <div class="chapter-video-body">
+                                    <div class="chapter-video-cover" aria-hidden="true"><span>▶</span></div>
+                                    <div class="chapter-video-copy">
+                                        <p id="chapterVideoChapter" class="chapter-video-chapter"></p>
+                                        <p id="chapterVideoDescription">本章教学视频准备中，添加后可在这里观看讲解与演示。</p>
+                                        <a id="chapterVideoLink" class="btn btn-primary chapter-video-link" role="link" aria-disabled="true" tabindex="-1" target="_blank" rel="noopener noreferrer" aria-describedby="chapterVideoDescription">视频待添加</a>
+                                    </div>
+                                </div>
+                            </section>
+                            <section id="chapterStartPanel" class="chapter-start-panel" hidden aria-label="开始作答">
+                                <div><span class="chapter-start-kicker">准备好了吗？</span><h4>先看知识卡和教学视频，再开始本章练习</h4><p>点击“开始作答”后，知识卡和教学视频将收起，显示本章题目。</p></div>
+                                <button id="chapterStartBtn" class="btn btn-primary" type="button">开始作答</button>
+                            </section>
+                            <div id="chapterQuestionArea" hidden>
+                            <div id="drawingNumberBar" class="drawing-number-bar" hidden>
+                                <label for="drawingQuestionSelect">按题号选题</label>
+                                <select id="drawingQuestionSelect" class="auth-input"></select>
+                                <strong id="drawingCurrentCode"></strong>
+                            </div>
+                            <div id="questionText" class="question-text">正在加载题目...</div>
+                            <div id="questionImageBox" class="question-image-box" style="display: none;">
+                                <img id="questionImage" class="question-image" alt="题目示意图">
+                            </div>
+                            <div id="options" class="options"></div>
+                            <div id="answerAnalysis" class="analysis-box" style="display: none;"></div>
+                            <div id="feedback" class="feedback"></div>
+                            <div class="question-actions">
+                                <button id="prevBtn" class="btn btn-light" disabled>上一题</button>
+                                <button id="submitBtn" class="btn btn-light">提交答案</button>
+                                <button id="nextBtn" class="btn btn-primary" disabled>下一题</button>
+                                <button id="reviseAnswerBtn" class="btn btn-light student-only" hidden>订正并再次提交</button>
+                                <button id="askQuestionBtn" class="btn btn-light student-only">向老师提问</button>
+                                <button id="challengeResumeBtn" class="btn btn-primary" hidden>继续完成同类补练</button>
+                            </div>
+                            <div id="questionAskPanel" class="learning-card" hidden></div>
+                            <section id="drawingTestHistory" class="drawing-test-history" hidden aria-label="本题测试记录"></section>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="assignmentsPage" class="page">
+                    <div class="panel-head">
+                        <div><h3 id="assignmentPageLabel">我的作业</h3><p class="page-hint">截止后可继续补交与订正；全部题目通过后记为已完成。</p></div>
+                        <div class="panel-actions"><button id="refreshAssignmentsBtn" class="btn btn-light">刷新作业</button><button id="newAssignmentBtn" class="btn btn-primary teacher-only">布置作业</button></div>
+                    </div>
+                    <form id="assignmentForm" class="learning-card assignment-form" hidden>
+                        <h3>布置新作业</h3>
+                        <div class="learning-form-grid">
+                            <label>作业标题<input id="assignmentTitle" class="auth-input" required maxlength="120" placeholder="例如：三视图专项巩固"></label>
+                            <label>截止时间（北京时间）<input id="assignmentDue" class="auth-input" type="datetime-local" required></label>
+                        </div>
+                        <label>作业要求<textarea id="assignmentInstructions" class="auth-input" rows="3" maxlength="3000" placeholder="说明需要完成的内容与订正要求"></textarea></label>
+                        <div class="learning-form-grid">
+                            <fieldset><legend>选择题目</legend><label>按章节筛选<select id="assignmentChapter" class="auth-input"></select></label><div id="assignmentQuestionPicker" class="learning-picker"></div></fieldset>
+                            <fieldset><legend>选择学生</legend><button id="assignmentSelectStudents" type="button" class="btn btn-light btn-small">全选学生</button><div id="assignmentStudentPicker" class="learning-picker"></div></fieldset>
+                        </div>
+                        <p id="assignmentSelectionCount" class="page-hint" aria-live="polite"></p>
+                        <p id="assignmentFormMessage" class="review-error" role="status"></p>
+                        <div class="panel-actions"><button id="publishAssignmentBtn" class="btn btn-primary" type="submit">发布作业</button><button id="cancelAssignmentBtn" class="btn btn-light" type="button">取消</button></div>
+                    </form>
+                    <div id="assignmentList" class="learning-grid" aria-live="polite"></div>
+                    <section id="assignmentDetail" class="learning-card" hidden aria-label="作业详情"></section>
+                </section>
+
+                <section id="discussionPage" class="page">
+                    <div class="panel-head"><div><h3>题目答疑</h3><p class="page-hint">在闯关大冒险页面选择“向老师提问”，在这里查看回复并继续追问。</p></div><button id="refreshDiscussionsBtn" class="btn btn-light">刷新答疑</button></div>
+                    <div id="discussionList" class="learning-grid" aria-live="polite"></div>
+                    <section id="discussionDetail" class="learning-card" hidden aria-label="问答详情"></section>
+                </section>
+
+                <section id="wrongPage" class="page">
+                    <div class="panel-head">
+                        <h3>错题集</h3>
+                        <button id="refreshWrongBtn" class="btn btn-light">刷新</button>
+                    </div>
+                    <p id="wrongTotal" class="pagination-info" aria-live="polite"></p>
+                    <div id="wrongBookList" class="list-area">正在加载...</div>
+                    <nav id="wrongPagination" class="pagination-bar" aria-label="错题集分页" hidden>
+                        <button id="wrongPrevPageBtn" class="btn btn-light" type="button">上一页</button>
+                        <div id="wrongPageNumbers" class="pagination-pages"></div>
+                        <span id="wrongPageInfo" class="pagination-info" aria-live="polite"></span>
+                        <label class="pagination-size">每页
+                            <select id="wrongPageSize" class="auth-input">
+                                <option value="6">6 题</option>
+                                <option value="12">12 题</option>
+                                <option value="24">24 题</option>
+                            </select>
+                        </label>
+                        <button id="wrongNextPageBtn" class="btn btn-light" type="button">下一页</button>
+                    </nav>
+                </section>
+
+                <section id="rankingPage" class="page ranking-page">
+                    <div class="panel-head ranking-head">
+                        <div>
+                            <h3>积分荣耀榜</h3>
+                            <p id="rankingHint" class="page-hint">每一次正确作答，都在刷新你的最佳排名。</p>
+                        </div>
+                        <div class="panel-actions"><div id="rankingBoardTabs" class="ranking-board-tabs"><button class="btn btn-primary btn-small" data-board="score">总积分榜</button><button class="btn btn-light btn-small" data-board="progress">本周进步榜</button><button class="btn btn-light btn-small" data-board="revision">订正积极榜</button></div><button id="refreshRankingBtn" class="btn btn-light">刷新</button></div>
+                    </div>
+                    <div id="rankingList" class="list-area">正在加载...</div>
+                </section>
+
+                <section id="profilePage" class="page">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span>当前积分</span>
+                            <strong id="profileScore">0</strong>
+                        </div>
+                        <div class="stat-card">
+                            <span>闯关大冒险累计题数</span>
+                            <strong id="profileTotal">0</strong>
+                        </div>
+                        <div class="stat-card">
+                            <span>正确率</span>
+                            <strong id="profileAccuracy">0%</strong>
+                        </div>
+                        <div class="stat-card">
+                            <span>未纠正错题</span>
+                            <strong id="profileWrongCount">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid profile-extra-stats">
+                        <div class="stat-card"><span>综合作业平时分</span><strong id="profileUsualScore">0</strong><small>按每份作业通过比例平均</small></div>
+                        <div class="stat-card"><span>老师表扬卡</span><strong id="profilePraiseCount">0</strong><small>来自老师的鼓励</small></div>
+                    </div>
+                    <section class="learning-card praise-card" aria-label="老师表扬卡"><div class="panel-head"><div><h3>老师表扬卡</h3><p class="page-hint">记录每一次认真完成和积极订正。</p></div></div><div id="praiseList"><div class="empty-box">正在加载表扬卡…</div></div></section>
+
+                    <div class="profile-grid">
+                        <div class="panel-card">
+                            <h3>账号信息</h3>
+                            <p>用户名：<span id="profileUsername">-</span></p>
+                            <p>身份：<span id="profileRole">-</span></p>
+                        </div>
+
+                        <div class="panel-card">
+                            <h3>修改密码</h3>
+                            <input type="password" id="oldPassword" class="auth-input" placeholder="旧密码">
+                            <input type="password" id="newPassword" class="auth-input" placeholder="新密码（至少6位）">
+                            <input type="password" id="confirmPassword" class="auth-input" placeholder="确认新密码">
+                            <button id="changePasswordBtn" class="btn btn-primary">保存新密码</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="mctPage" class="page" aria-label="MCT 成绩看板">
+                    <div id="mctStatus" class="empty-box" role="status">正在检查成绩访问权限…</div>
+                    <div class="mct-actions">
+                        <button id="mctRetry" type="button" class="btn btn-light" hidden>重试</button>
+                        <button id="mctLock" type="button" class="btn btn-light" hidden>锁定成绩看板</button>
+                    </div>
+                    <form id="mctAuth" class="panel-card mct-auth" aria-labelledby="mctAuthTitle" hidden>
+                        <h3 id="mctAuthTitle">验证成绩访问口令</h3>
+                        <div class="mct-auth-fields">
+                            <label for="mctPasscode">访问口令<input id="mctPasscode" class="auth-input" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="mctAuthMessage" required></label>
+                            <button id="mctLogin" type="submit" class="btn btn-primary">解锁并查看成绩</button>
+                        </div>
+                        <p id="mctAuthMessage" role="status"></p>
+                    </form>
+                    <div id="mctData" hidden>
+                        <div class="mct-tabs mct-actions" role="tablist" aria-label="MCT 成绩看板视图">
+                            <button id="mctOverviewTab" class="btn btn-light" type="button" role="tab" aria-selected="true" aria-controls="mctOverviewPane">MCT 概览</button>
+                            <button id="mctFinalTab" class="btn btn-light" type="button" role="tab" aria-selected="false" aria-controls="mctFinalPane" tabindex="-1">期末成绩关联</button>
+                        </div>
+                        <section id="mctOverviewPane" role="tabpanel" aria-labelledby="mctOverviewTab" tabindex="0">
+                            <div class="panel-head"><h3>MCT 成绩概览</h3></div>
+                            <div class="stats-grid mct-stats">
+                                <div class="stat-card"><span class="stat-label">MCT 作答记录数</span><strong id="mctTotal" class="stat-value">—</strong></div>
+                                <div class="stat-card"><span class="stat-label">S 档</span><strong id="mctCountS" class="stat-value">—</strong></div>
+                                <div class="stat-card"><span class="stat-label">A 档</span><strong id="mctCountA" class="stat-value">—</strong></div>
+                                <div class="stat-card"><span class="stat-label">B 档</span><strong id="mctCountB" class="stat-value">—</strong></div>
+                                <div class="stat-card"><span class="stat-label">C 档</span><strong id="mctCountC" class="stat-value">—</strong></div>
+                            </div>
+
+                            <section class="panel-card mct-chart" aria-labelledby="mctChartTitle">
+                                <h3 id="mctChartTitle">MCT 档次分布</h3>
+                                <p class="muted">统计范围为全部 MCT 作答</p>
+                                <div id="mctChartContent" class="mct-chart-content" hidden>
+                                    <div id="mctPie" class="mct-pie" aria-hidden="true"></div>
+                                    <ul id="mctLegend" class="mct-legend" role="list"></ul>
+                                </div>
+                                <p id="mctChartEmpty" hidden>暂无 MCT 作答记录可供分析。</p>
+                            </section>
+
+                            <div class="teacher-tools mct-filters" role="group" aria-label="成绩筛选">
+                                <label>姓名或班级<input id="mctSearch" type="search" class="auth-input" placeholder="搜索姓名或班级"></label>
+                                <label>学院<select id="mctCollege" class="auth-input"><option value="">全部学院</option></select></label>
+                                <label>试卷版本<select id="mctVersion" class="auth-input"><option value="">全部版本</option></select></label>
+                                <label>档次<select id="mctBand" class="auth-input">
+                                    <option value="">全部档次</option><option value="S">S 档</option><option value="A">A 档</option>
+                                    <option value="B">B 档</option><option value="C">C 档</option><option value="ungraded">暂不分档</option>
+                                </select></label>
+                            </div>
+
+                            <div class="panel-head mct-list-head">
+                                <h3 id="mctListTitle">学生分档名单</h3>
+                                <span id="mctVisibleCount" class="muted" role="status"></span>
+                                <div class="mct-actions">
+                                    <button id="mctExcel" type="button" class="btn btn-light" disabled>导出 Excel</button>
+                                    <button id="mctCsv" type="button" class="btn btn-light" disabled>导出 CSV</button>
+                                </div>
+                            </div>
+                            <div id="mctExportStatus" class="muted" role="status"></div>
+                            <div id="mctEmpty" class="empty-box" hidden></div>
+                            <div id="mctTable" class="table-wrap" role="region" aria-labelledby="mctListTitle" tabindex="0">
+                                <table class="student-table">
+                                    <thead><tr>
+                                        <th scope="col">姓名</th><th scope="col">学院</th><th scope="col">班级</th>
+                                        <th scope="col">试卷版本</th><th scope="col">答对题数</th><th scope="col">正确率</th>
+                                        <th scope="col">百分等级</th><th scope="col">档次</th><th scope="col">MCT 画像</th>
+                                        <th scope="col">平均每题反应时（秒）</th><th scope="col">提交时间</th>
+                                    </tr></thead>
+                                    <tbody id="mctRows"></tbody>
+                                </table>
+                            </div>
+                            <details class="panel-card mct-details">
+                                <summary>分档说明</summary>
+                                <p>每个会话保留最新一条 MCT 作答。以确认的试卷版本和题数建立参考组，按组内有效作答独立计算。学院按班级名称归类，提交时间按北京时间显示。</p>
+                                <p>组内百分等级 = 100 ×（低分场次 + 0.5 × 同分场次）÷ 组内有效场次。同分同档。S 档 ≥ 75，A 档 ≥ 50 且 &lt; 75，B 档 ≥ 25 且 &lt; 50，C 档 &lt; 25。四档分界是本项目的样本内分析规则。</p>
+                                <p>样本不足 20 场、组内全同分、版本无法确认或分数无效时显示「暂不分档」。筛选只改变名单和导出范围，各档使用完整参考组计算。</p>
+                                <p>档次取决于答对题数的百分等级。修订版另用平均每题反应时（秒）辅助解读作答节奏。缺少完整用时数据时显示「—」，仍按有效得分定档。画像概括各档的群体特征。</p>
+                                <p id="mctGroupCount"></p>
+                                <ul id="mctGroups"></ul>
+                                <p>百分等级算法参见 Livingston（2014，ETS）。参考组说明与分界记录参见 AERA、APA、NCME《教育与心理测验标准》（2014）第 5.8、5.21 条。
+                                    <a href="https://www.jp.ets.org/Media/Research/pdf/LIVINGSTON2ed.pdf#page=7" target="_blank" rel="noopener noreferrer">Livingston（2014）</a>
+                                    <a href="https://www.testingstandards.net/uploads/7/6/6/4/76643089/standards_2014edition.pdf#page=114" target="_blank" rel="noopener noreferrer">第 5.8 条</a>
+                                    <a href="https://www.testingstandards.net/uploads/7/6/6/4/76643089/standards_2014edition.pdf#page=117" target="_blank" rel="noopener noreferrer">第 5.21 条</a>
+                                </p>
+                            </details>
+                        </section>
+
+                        <section id="mctFinalPane" class="mct-final-pane" role="tabpanel" aria-labelledby="mctFinalTab" tabindex="0" hidden>
+                            <form id="finalImport" class="panel-card" aria-labelledby="finalImportTitle" aria-describedby="finalImportHelp">
+                                <div class="panel-head mct-final-head">
+                                    <h3 id="finalImportTitle">导入期末成绩</h3>
+                                    <button id="finalTemplate" class="btn btn-light" type="button">下载空白 CSV 模板</button>
+                                </div>
+                                <div id="finalImportHelp" class="mct-final-help">
+                                    <p>按空白模板的表头填写成绩，再选择本地 CSV 或 Excel 文件。导入文件和关联结果仅保留在当前页面内存中，重新读取 MCT 成绩、锁定看板、刷新页面或退出工坊时清除。</p>
+                                    <p>采集范围从起始日期起，到期末考试日期前一天为止。学号一致时，自动关联学生的首次有效 MCT 作答。历史记录按姓名和班级列出候选，请核实身份并确认首次有效作答。</p>
+                                </div>
+                                <div class="mct-final-fields">
+                                    <label for="finalTerm">学期<input id="finalTerm" class="auth-input" type="text" maxlength="80" autocomplete="off" required></label>
+                                    <label for="finalCourse">课程<input id="finalCourse" class="auth-input" type="text" maxlength="80" autocomplete="off" required></label>
+                                    <label for="finalStart">MCT 采集起始日期<input id="finalStart" class="auth-input" type="date" required></label>
+                                    <label for="finalEnd">期末考试日期<input id="finalEnd" class="auth-input" type="date" required></label>
+                                    <label for="finalMax">期末卷面满分<input id="finalMax" class="auth-input" type="number" min="0" step="any" required></label>
+                                    <label for="finalFile">期末成绩文件<input id="finalFile" class="auth-input" type="file" accept=".xlsx,.csv" required></label>
+                                </div>
+                                <div class="mct-actions">
+                                    <button id="finalPreview" class="btn btn-primary" type="submit">预览匹配</button>
+                                    <p id="finalImportStatus" class="muted" role="status"></p>
+                                </div>
+                            </form>
+
+                            <div id="finalEmpty" class="empty-box" role="status">暂无期末成绩。导入成绩文件并确认匹配后，即可查看关联分析。</div>
+
+                            <section id="finalPreviewPane" class="panel-card" aria-labelledby="finalPreviewTitle" hidden>
+                                <div class="panel-head mct-final-head">
+                                    <h3 id="finalPreviewTitle">匹配预览</h3>
+                                    <button id="finalCommit" class="btn btn-primary" type="button" disabled>确认并查看分析</button>
+                                </div>
+                                <p id="finalPreviewSummary" class="muted" role="status"></p>
+                                <div class="table-wrap mct-final-table" role="region" aria-labelledby="finalPreviewTitle" tabindex="0">
+                                    <table class="student-table">
+                                        <thead><tr>
+                                            <th scope="col">期末名单</th><th scope="col">期末成绩</th>
+                                            <th scope="col">MCT 候选</th><th scope="col">匹配状态</th><th scope="col">确认配对</th>
+                                        </tr></thead>
+                                        <tbody id="finalReviewRows"></tbody>
+                                    </table>
+                                </div>
+                            </section>
+
+                            <section id="finalAnalysisPane" aria-labelledby="finalAnalysisTitle" hidden>
+                                <div class="panel-card">
+                                    <div class="panel-head mct-final-head">
+                                        <h3 id="finalAnalysisTitle">期末成绩关联分析</h3>
+                                        <button id="finalExport" class="btn btn-light" type="button" disabled>导出当前名单 CSV</button>
+                                    </div>
+                                    <p id="finalOverview" role="status"></p>
+                                    <div class="teacher-tools mct-final-filters" role="group" aria-label="期末成绩分析筛选">
+                                        <label for="finalClass">班级<select id="finalClass" class="auth-input"><option value="">全部班级</option></select></label>
+                                        <label for="finalVersion">MCT 试卷版本<select id="finalVersion" class="auth-input"><option value="">全部版本与题数</option></select></label>
+                                    </div>
+                                    <p class="muted">按同一试卷版本和题数组合分析，切换班级和试卷版本可查看当前样本。</p>
+                                    <p id="finalSample" role="status"></p>
+                                </div>
+                                <div class="mct-final-charts">
+                                    <section class="panel-card mct-final-chart" aria-labelledby="finalScatterTitle">
+                                        <h4 id="finalScatterTitle">MCT 与期末成绩散点图</h4>
+                                        <div id="finalScatter" class="mct-final-chart-plot" role="region" aria-labelledby="finalScatterTitle" tabindex="0"></div>
+                                    </section>
+                                    <section class="panel-card mct-final-chart" aria-labelledby="finalBoxTitle">
+                                        <h4 id="finalBoxTitle">各 MCT 档次的期末成绩分布</h4>
+                                        <div id="finalBox" class="mct-final-chart-plot" role="region" aria-labelledby="finalBoxTitle" tabindex="0"></div>
+                                    </section>
+                                </div>
+                                <section aria-labelledby="finalRowsTitle">
+                                    <div class="panel-head"><h3 id="finalRowsTitle">关联样本名单</h3></div>
+                                    <div class="table-wrap mct-final-table" role="region" aria-labelledby="finalRowsTitle" tabindex="0">
+                                        <table class="student-table">
+                                            <thead><tr>
+                                                <th scope="col">姓名</th><th scope="col">学号</th><th scope="col">班级</th>
+                                                <th scope="col">MCT 试卷版本</th><th scope="col">MCT 正确率</th><th scope="col">百分等级</th><th scope="col">MCT 档次</th>
+                                                <th scope="col">MCT 画像</th><th scope="col">平均每题反应时（秒）</th>
+                                                <th scope="col">期末卷面分</th><th scope="col">MCT 提交时间</th><th scope="col">配对状态</th>
+                                            </tr></thead>
+                                            <tbody id="finalRows"></tbody>
+                                        </table>
+                                    </div>
+                                </section>
+                            </section>
+                        </section>
+                    </div>
+                </section>
+
+                <section id="teacherPage" class="page">
+                    <div class="panel-head">
+                        <h3>学生管理</h3>
+                        <button id="refreshStudentsBtn" class="btn btn-light">刷新列表</button>
+                    </div>
+
+                    <section id="teacherCommandCenter" class="role-command-center teacher-command-center" aria-label="班级学习驾驶舱">
+                        <div class="role-command-hero"><span class="role-kicker">TEACHER CONTROL DECK · 班级驾驶舱</span><h3>把每一次提交，变成可见的进步</h3><p>快速发现待关注学生，及时批改、表扬和调整章节节奏。</p><div class="role-command-actions"><button id="teacherFocusBtn" class="btn btn-primary">查看待关注学生</button><button id="teacherPraiseBtn" class="btn btn-ghost">去发一张表扬卡</button></div></div>
+                        <div class="role-stat-grid"><div class="role-stat"><span>学生人数</span><strong id="teacherStudentCount">0</strong><small>当前班级</small></div><div class="role-stat"><span>平均正确率</span><strong id="teacherAvgAccuracy">0%</strong><small>全部闯关大冒险记录</small></div><div class="role-stat"><span>章节进度</span><strong id="teacherChapterProgress">0%</strong><small>已完成章节</small></div><div class="role-stat"><span>待关注</span><strong id="teacherAttentionCount">0</strong><small>正确率低于 60%</small></div></div>
+                    </section>
+
+                    <div class="teacher-tools">
+                        <input id="studentKeyword" class="auth-input" placeholder="用户名关键词">
+                        <input id="minScore" class="auth-input" type="number" min="0" placeholder="最低积分">
+                        <input id="maxScore" class="auth-input" type="number" min="0" placeholder="最高积分">
+                        <input id="minAccuracy" class="auth-input" type="number" min="0" max="100" placeholder="最低正确率%">
+                        <input id="minAnswers" class="auth-input" type="number" min="0" placeholder="闯关大冒险最少完成题数">
+                        <input id="minCompletedChapters" class="auth-input" type="number" min="0" placeholder="最少完成章节">
+                        <button id="filterStudentsBtn" class="btn btn-light">筛选</button>
+                        <button id="clearFilterBtn" class="btn btn-light">清空</button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="student-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>学生</th>
+                                    <th>积分</th>
+                                    <th>闯关大冒险完成题数</th>
+                                    <th>正确</th>
+                                    <th>错误</th>
+                                    <th>正确率</th>
+                                    <th>完成章节</th>
+                                    <th>改积分</th>
+                                    <th>重置密码</th>
+                                    <th>重置学习</th>
+                                    <th>手动解锁章节</th>
+                                    <th>详情</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teacherStudentTableBody">
+                                <tr><td colspan="13">暂无数据</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="page-hint student-management-hint">点击“查看详情”进入个人详情，在详情页查看作业、批改队列、审核记录与撤销操作。</p>
+                </section>
+
+                <section id="studentDetailPage" class="page">
+                    <div class="panel-head">
+                        <div><h3 id="studentDetailTitle">学生详情</h3><p id="studentDetailHint" class="page-hint">查看该学生的作业进度与批改记录。</p></div>
+                        <button id="backToStudentsBtn" class="btn btn-light">返回学生列表</button>
+                    </div>
+                    <div id="studentDetailSummary" class="stats-grid"></div>
+                    <section class="learning-card teacher-praise-panel" aria-label="发送表扬卡">
+                        <div class="panel-head"><div><h3>发送表扬卡</h3><p class="page-hint">给这位学生一个具体、及时的鼓励。</p></div></div>
+                        <div class="teacher-tools"><select id="praiseStudentSelect" class="auth-input" aria-label="选择表扬学生"><option value="">选择学生</option></select><select id="praisePreset" class="auth-input"><option value="">选择快捷表扬</option><option value="作业完成认真">作业完成认真</option><option value="订正态度积极">订正态度积极</option><option value="本周进步明显">本周进步明显</option><option value="三视图表达有进步">三视图表达有进步</option></select><input id="praiseTitle" class="auth-input" maxlength="80" placeholder="表扬标题"><input id="praiseBody" class="auth-input" maxlength="500" placeholder="补充一句具体鼓励（可选）"><button id="sendPraiseBtn" class="btn btn-primary">发送表扬卡</button></div>
+                    </section>
+                    <section class="learning-card student-detail-assignments" aria-label="学生作业概览">
+                        <div class="panel-head"><div><h3>作业概览</h3><p class="page-hint">该学生参与的作业、完成情况和最近提交。</p></div></div>
+                        <div id="studentDetailAssignments" class="learning-grid"><div class="empty-box">正在加载…</div></div>
+                    </section>
+                    <section class="review-workspace learning-card" aria-label="批改工作台">
+                        <div class="panel-head">
+                            <div><h3>作业批改工作台</h3><p class="page-hint">按作业和题号连续处理学生提交，确认通过或退回订正。</p></div>
+                            <div class="panel-actions"><button id="refreshReviewWorkspaceBtn" class="btn btn-light">刷新队列</button><button id="exportAssignmentGradesBtn" class="btn btn-primary">导出作业成绩</button></div>
+                        </div>
+                        <div class="teacher-tools review-tools">
+                            <select id="reviewAssignmentSelect" class="auth-input"><option value="">选择作业</option></select>
+                            <select id="reviewQuestionSelect" class="auth-input" disabled><option value="">全部题目</option></select>
+                            <select id="reviewQueueStatus" class="auth-input"><option value="all">全部提交</option><option value="pending">待审核</option><option value="revision">待订正</option><option value="accepted">已通过</option><option value="unsubmitted">未提交</option></select>
+                        </div>
+                        <div class="review-workspace-layout">
+                            <aside id="reviewQueueList" class="review-queue-list"><div class="empty-box">请选择作业</div></aside>
+                            <div id="reviewWorkspacePanel" class="review-workspace-panel"><div class="empty-box">选择左侧学生开始批改</div></div>
+                        </div>
+                    </section>
+
+                </section>
+
+                <section id="adminPage" class="page">
+                    <div class="panel-head">
+                        <div>
+                            <h3>全部题目</h3>
+                            <p id="adminQuestionTotal" class="page-hint">正在加载题库...</p>
+                        </div>
+                        <button id="refreshAdminQuestionsBtn" class="btn btn-light">刷新题库</button>
+                    </div>
+                    <section id="adminCommandCenter" class="role-command-center admin-command-center" aria-label="题库管理驾驶舱">
+                        <div class="role-command-hero"><span class="role-kicker">ADMIN CONTROL DECK · 题库驾驶舱</span><h3>让每一章题目都清晰可控</h3><p>查看题库规模、章节覆盖和绘图批改环境，保持练习内容稳定可用。</p><div class="role-command-actions"><button id="adminChapterBtn" class="btn btn-primary">浏览章节地图</button><button id="adminRefreshDeckBtn" class="btn btn-ghost">刷新闯关大冒险状态</button></div></div>
+                        <div class="role-stat-grid"><div class="role-stat"><span>题目总数</span><strong id="adminQuestionCount">0</strong><small>数据库题目</small></div><div class="role-stat"><span>章节数量</span><strong id="adminChapterCount">0</strong><small>已配置章节</small></div><div class="role-stat"><span>绘图题</span><strong id="adminDrawingCount">0</strong><small>需要算法批改</small></div><div class="role-stat"><span>知识点覆盖</span><strong id="adminKnowledgeCount">0</strong><small>已标注知识点</small></div></div>
+                    </section>
+                    <div id="drawingEngineStatus" class="engine-status-card">正在检查绘图批改环境...</div>
+                    <div class="question-manager-actions">
+                        <a id="spatialAssessmentBoardLink" class="btn btn-light" target="_blank" rel="noopener noreferrer" hidden>空间思维测评成绩看板</a>
+                        <button id="newAdminQuestionBtn" type="button" class="btn btn-primary">新增题目</button>
+                        <button id="importAdminQuestionsBtn" type="button" class="btn btn-light">批量导入 JSON</button>
+                        <button id="downloadQuestionTemplateBtn" type="button" class="btn btn-light">下载导入模板</button>
+                        <input id="questionImportFile" type="file" accept=".json,application/json" hidden>
+                        <span class="page-hint">支持单选、多选、判断和填空题</span>
+                    </div>
+                    <p id="questionImportStatus" class="question-import-status" role="status" hidden></p>
+                    <div class="admin-question-tools">
+                        <select id="adminChapterFilter" class="auth-input">
+                            <option value="">全部章节</option>
+                        </select>
+                        <input id="adminQuestionKeyword" class="auth-input" placeholder="搜索题干或来源编号">
+                    </div>
+                    <div id="adminQuestionList" class="admin-question-grid">
+                        <div class="empty-box">正在加载...</div>
+                    </div>
+                    <div id="adminPagination" class="pagination-bar" hidden>
+                        <button id="adminPrevPageBtn" class="btn btn-light" type="button">上一页</button>
+                        <div id="adminPageNumbers" class="pagination-pages" aria-label="题库分页"></div>
+                        <span id="adminPageInfo" class="pagination-info"></span>
+                        <label class="pagination-size">每页
+                            <select id="adminPageSize" class="auth-input">
+                                <option value="12">12 题</option>
+                                <option value="24">24 题</option>
+                                <option value="48">48 题</option>
+                            </select>
+                        </label>
+                        <button id="adminNextPageBtn" class="btn btn-primary" type="button">下一页</button>
+                                </div>
+                            </section>
+                        </div>
+        </section>
+    </div>
+
+    <dialog id="remediationDialog" class="remediation-dialog" aria-labelledby="remediationTitle" aria-describedby="remediationStatus">
+        <p id="remediationStatus" class="remediation-status"></p>
+        <h2 id="remediationTitle">同类补练：答对再继续</h2>
+        <section class="remediation-knowledge" aria-label="知识点提示"><strong id="remediationKnowledge"></strong><p id="remediationTip"></p></section>
+        <form id="remediationForm">
+            <h3 id="remediationQuestion" class="remediation-question"></h3>
+            <div id="remediationOptions" class="remediation-options"></div>
+            <div class="remediation-actions"><button id="remediationSubmitBtn" class="btn btn-primary" type="submit">提交补练答案</button></div>
+        </form>
+        <p id="remediationFeedback" class="remediation-feedback" role="status" aria-live="polite"></p>
+        <div class="remediation-actions"><button id="remediationContinueBtn" class="btn btn-primary" hidden>补练通过，继续闯关</button><button id="remediationLaterBtn" class="btn btn-light" type="button">稍后继续补练</button></div>
+    </dialog>
+    <dialog id="questionEditorDialog" class="question-editor-dialog" aria-labelledby="questionEditorTitle">
+        <form id="questionEditorForm">
+            <div class="question-editor-heading"><div><h3 id="questionEditorTitle">编辑题目</h3><p id="questionEditorIdentity" class="page-hint"></p></div><button id="questionEditorClose" type="button" class="btn btn-light" aria-label="关闭编辑窗口">关闭</button></div>
+            <div class="question-editor-grid">
+                <label id="questionEditorChapterField">所属章节<select id="questionEditorChapter" class="auth-input"></select></label>
+                <label>题型<select id="questionEditorType" class="auth-input"><option value="single">单选题</option><option value="multiple">多选题</option><option value="judge">判断题</option><option value="fill">填空题</option><option value="drawing" hidden>绘图题</option></select></label>
+                <label>难度<select id="questionEditorDifficulty" class="auth-input"><option value="1">基础</option><option value="2">进阶</option><option value="3">挑战</option></select></label>
+            </div>
+            <label>题干<textarea id="questionEditorText" class="auth-input" rows="3" maxlength="10000" required></textarea></label>
+            <fieldset id="questionEditorOptions"><legend>选项（填写 2 至 5 项，按 A–E 排列）</legend><div id="questionEditorOptionFields" class="question-editor-options"></div></fieldset>
+            <label id="questionEditorAnswerField">正确答案<input id="questionEditorAnswer" class="auth-input" maxlength="2000"><select id="questionEditorJudgeAnswer" class="auth-input" hidden><option value="T">正确</option><option value="F">错误</option></select><small id="questionEditorAnswerHint" class="page-hint"></small></label>
+            <label>知识点<input id="questionEditorKnowledge" class="auth-input" maxlength="500" placeholder="例如：三视图投影规律"></label>
+            <label>答案解析<textarea id="questionEditorExplanation" class="auth-input" rows="4" maxlength="20000" placeholder="填写解题思路、步骤和易错点"></textarea></label>
+            <div class="question-editor-image"><img id="questionEditorImagePreview" alt="当前题图" hidden><label id="questionEditorImageField">题目图片（PNG / JPG，最大 6MB）<input id="questionEditorImage" class="auth-input" type="file" accept="image/png,image/jpeg"><small class="page-hint">不选择文件时保留当前题图。</small></label></div>
+            <p id="questionEditorError" class="question-editor-error" role="alert" hidden></p>
+            <div class="question-editor-footer"><p id="questionEditorSaveHint" class="page-hint">保存后立即用于新的练习和测验，已有作答记录保持原结果。</p><button id="questionEditorSave" type="submit" class="btn btn-primary">保存题目</button></div>
+        </form>
+    </dialog>
+    <script src="learning.js?v=20261026-3"></script>
+    <script src="chapter-videos.js?v=20261001-1"></script>
+    <script src="chapter-knowledge.js?v=20261003-2"></script>
+    <script src="challenge.js?v=20261026-2"></script>
+    <script src="script.js?v=20261202-final-grades"></script>
+    <script src="chapter-quiz.js?v=20261026-3"></script>
+    <script src="question-editor.js?v=20261001-2"></script>
+</body>
+</html>
+
+
+
